@@ -151,3 +151,8 @@ p { margin: 0 0 1em; }
 .art .river { fill: var(--river); opacity: 0.55; }
 .art .river-line { fill: none; stroke: var(--river); stroke-width: 7; stroke-linecap: round; opacity: 0.55; }
 .art .label { font-family: var(--sans); font-weight: 700; font-size: 13px; fill: var(--ink-soft); }
+
+/* Wide tables in articles scroll sideways on small screens */
+@media (max-width: 40rem) {
+  .prose table { display: block; overflow-x: auto; white-space: nowrap; }
+}
