@@ -19,6 +19,16 @@ export interface Submarket {
   jurisdiction: string[];
   checks: { h: string; text: string }[];
   guides: string[];         // article ids in src/content/insights
+  /** Peter's dated first-hand note ("What I'm seeing"). Leave out to hide the section. */
+  notes?: SubmarketNote;
+}
+
+export interface SubmarketNote {
+  updated: string;          // YYYY-MM-DD. Refresh quarterly; the build warns after 6 months.
+  paragraphs: string[];     // Peter's observations, in his voice (see VOICE.md)
+  takeaway: string;         // one practical point for an owner or tenant here
+  link: { label: string; href: string };
+  sources?: string;         // required whenever a paragraph uses a number
 }
 
 export const submarkets: Submarket[] = [
@@ -138,6 +148,17 @@ export const submarkets: Submarket[] = [
       { h: 'Workforce and customer commute', text: 'Map the drive for your employees and customers at the hours they will actually travel.' },
     ],
     guides: ['warehouse-flex-space-requirements-checklist', 'kiley-ranch-sparks-retail-healthcare-property-owners', 'verify-business-use-zoning-reno', 'exit-cap-rates-commercial-property-value-reno'],
+    notes: {
+      updated: '2026-11-30',
+      paragraphs: [
+        'There’s a lot happening in north Sparks right now. Renown is building a $140 million, 123,000 SF medical facility near Pyramid Way and Sparks Boulevard. Nearby, Barclay Group is developing Kiley Ranch Marketplace, a roughly 400,000 SF retail center with a planned Smith’s Marketplace, large-format retail, smaller shop buildings, and restaurant pads.',
+        'On one hand, new shopping and health care could bring more people into the corridor and keep more spending close to home. On the other, several hundred thousand square feet of new retail means more competition for tenants and customers. A neighborhood center that has done well for years might suddenly be up against newer buildings and national tenants.',
+        'I wouldn’t automatically assume all this development means higher rents or values for the older centers along Pyramid Way. But I do think it changes the conversation around tenant mix, access, and positioning. It’s a corridor I’d be paying close attention to over the next couple of years.',
+      ],
+      takeaway: 'If you own retail in Spanish Springs or north Sparks, look at your upcoming lease expirations and tenant mix against what’s opening nearby before your next renewal conversation.',
+      link: { label: 'Read the full Kiley Ranch breakdown', href: '/insights/kiley-ranch-sparks-retail-healthcare-property-owners/' },
+      sources: 'Renown Health and Barclay Group development announcements.',
+    },
   },
   {
     slug: 'tahoe-reno-industrial-center',
@@ -179,5 +200,9 @@ export const submarkets: Submarket[] = [
     guides: ['warehouse-flex-space-requirements-checklist', 'exit-cap-rates-commercial-property-value-reno', 'what-is-a-cap-rate-commercial-real-estate', 'lease-vs-buy-commercial-space-owner-users'],
   },
 ];
+
+/** Submarkets with notes, most recently updated first. */
+export const latestNotes = () =>
+  submarkets.filter((s) => s.notes).sort((a, b) => b.notes!.updated.localeCompare(a.notes!.updated));
 
 export const submarketByZone = (zone: Submarket['zone']) => submarkets.find((s) => s.zone === zone)!;

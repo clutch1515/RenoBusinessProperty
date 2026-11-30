@@ -24,6 +24,19 @@ Static site built with [Astro](https://astro.build), hosted on Cloudflare Pages.
 Each article gets a social share image and an `llms.txt` entry automatically.
 Titles over 60 characters drop the " | Reno Business Property" suffix on their own.
 
+## Updating a submarket note ("What I'm seeing")
+
+Each area page can show a short, dated note from Peter. Edit the `notes` block for
+that area in `src/data/submarkets.ts`:
+
+- `updated`: today's date (YYYY-MM-DD). This shows on the page, in search data, and in the sitemap.
+- `paragraphs`: 100–180 words in Peter's voice (see `VOICE.md`). Any number needs a source.
+- `takeaway` and `link`: one practical point and the guide it points to.
+- `sources`: list the sources whenever a paragraph uses a number.
+
+Refresh each note about once a quarter. The build prints a warning when a note is
+more than 6 months old. Delete the `notes` block to hide the section.
+
 ## Where things live
 
 - Colors and fonts: `src/styles/global.css` (the `--color-*` tokens at the top)

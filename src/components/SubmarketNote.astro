@@ -1,0 +1,39 @@
+---
+// "What I'm seeing in <area>": Peter's dated first-hand note on a submarket page.
+import { Image } from 'astro:assets';
+import headshot from '../assets/images/peter-larsen-headshot.jpg';
+import type { SubmarketNote } from '../data/submarkets';
+interface Props { note: SubmarketNote; area: string }
+const { note, area } = Astro.props;
+const fmt = new Intl.DateTimeFormat('en-US', { month: 'long', year: 'numeric', timeZone: 'UTC' });
+const updated = new Date(`${note.updated}T12:00:00Z`);
+---
+<section class="band note-band" id="what-im-seeing">
+  <div class="wrap note">
+    <header class="note-head">
+      <Image src={headshot} alt="" width={56} height={54} densities={[1, 2]} class="avatar" />
+      <div>
+        <h2>What I’m seeing in {area}</h2>
+        <p class="byline">Peter Larsen, CCIM · Updated <time datetime={note.updated}>{fmt.format(updated)}</time></p>
+      </div>
+    </header>
+    <div class="body">
+      {note.paragraphs.map((p) => <p>{p}</p>)}
+      <p class="takeaway"><strong>Practical takeaway:</strong> {note.takeaway} <a href={note.link.href}>{note.link.label}</a></p>
+      {note.sources && <p class="sources">Sources: {note.sources}</p>}
+    </div>
+  </div>
+</section>
+<style>
+  .note-band { border-top: 1px solid var(--color-rule); }
+  .note { max-width: 46rem; }
+  .note-head { display: flex; gap: 1rem; align-items: center; margin-bottom: 1.25rem; }
+  .note-head :global(.avatar) { width: 56px; height: auto; border-radius: 50%; flex: none; border: 3px solid var(--color-primary-tint); }
+  .note-head h2 { margin: 0 0 0.15rem; font-size: clamp(1.5rem, 3vw, 2rem); }
+  .byline { margin: 0; font-family: var(--sans); font-size: var(--t-sm); color: var(--color-muted); }
+  .body { border-left: 4px solid var(--color-primary); padding-left: 1.25rem; }
+  .body p { margin: 0 0 1em; }
+  .takeaway { background: var(--color-primary-tint); padding: 0.9rem 1rem; border-radius: var(--radius); font-size: 1rem; }
+  .takeaway a { font-family: var(--sans); font-weight: 700; margin-left: 0.25rem; }
+  .sources { font-family: var(--sans); font-size: var(--t-sm); color: var(--color-muted); }
+</style>

@@ -10,6 +10,7 @@ import Testimonials from '../components/Testimonials.astro';
 import RecentWork from '../components/RecentWork.astro';
 import { site } from '../data/site';
 import { articlesById } from '../lib/articles';
+import { latestNotes } from '../data/submarkets';
 
 const guides = await articlesById([
   'what-is-a-cap-rate-commercial-real-estate',
@@ -38,6 +39,9 @@ const paths = [
   },
 ];
 
+const latest = latestNotes()[0];
+const firstSentence = latest ? (latest.notes!.paragraphs[0].match(/^.+?[.!?](\s|$)/)?.[0] ?? latest.notes!.paragraphs[0]).trim() : '';
+
 const types = [
   { name: 'Flex & warehouse', href: '/flex-warehouse-space/', text: 'Loading, power, clear height, access, and permitted use.' },
   { name: 'Retail & storefront', href: '/retail-storefronts/', text: 'Visibility, parking, customer access, and build-out.' },
@@ -65,6 +69,12 @@ const types = [
       </div>
       <div class="hero-map" id="submarkets">
         <SubmarketMap />
+        {latest && (
+          <p class="field">
+            <span class="field-label">Latest from the field · {latest.short}</span>
+            “{firstSentence}” <a href={`/submarkets/${latest.slug}/#what-im-seeing`}>Read the note</a>
+          </p>
+        )}
       </div>
     </div>
   </section>
@@ -129,6 +139,9 @@ const types = [
   .hero-copy h1 { max-width: 14ch; }
   .hero-copy .lede { max-width: 32rem; }
 
+  .field { margin: 1.25rem 0 0; padding: 0.9rem 1rem; background: var(--color-primary-tint); border-left: 4px solid var(--color-primary); border-radius: 0 var(--radius) var(--radius) 0; font-size: 1rem; line-height: 1.5; }
+  .field-label { display: block; font-family: var(--sans); font-weight: 700; font-size: 0.75rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--color-primary-dark); margin-bottom: 0.2rem; }
+  .field a { font-family: var(--sans); font-weight: 700; margin-left: 0.25rem; white-space: nowrap; }
   .types { list-style: none; margin: 2rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.5rem; }
   .types li { border-top: 6px solid var(--color-primary); padding-top: 1.1rem; }
   .types h3 { font-size: var(--t-lg); }
