@@ -31,6 +31,7 @@ Titles over 60 characters drop the " | Reno Business Property" suffix on their o
 - FAQ answers: `src/data/faqs.ts`
 - Submarket pages and the homepage map: `src/data/submarkets.ts`
 - Testimonials: `src/data/testimonials.ts` (the section stays hidden while the list is empty)
+- Voice and tone for all copy: `VOICE.md`
 - Calculators: `src/components/tools/`. The two articles that embed them are `.mdx` files.
 
 ## Images
