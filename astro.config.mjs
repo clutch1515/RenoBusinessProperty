@@ -17,6 +17,7 @@ export default defineConfig({
   build: { format: 'directory' },
   integrations: [
     sitemap({
+      filter: (page) => !page.includes('/brand-preview/'),
       serialize(item) {
         if (noteDates[item.url]) item.lastmod = new Date(noteDates[item.url]).toISOString();
         return item;

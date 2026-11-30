@@ -1,0 +1,174 @@
+---
+// TEMPORARY: side-by-side brand options for Peter to choose from (prompt 3).
+// noindex, excluded from the sitemap. Delete after the decision.
+import Base from '../layouts/Base.astro';
+import { Image } from 'astro:assets';
+import dcgBlue from '../assets/images/dcg-logo-blue.png';
+import dcgWhite from '../assets/images/dcg-logo-white.png';
+
+const mark = `<svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><rect width="32" height="32" rx="5" fill="#082942"/><rect y="17" width="32" height="3" fill="#fff"/><rect x="12" width="3" height="32" fill="#fff"/><circle cx="13.5" cy="18.5" r="4" fill="#009bd2" stroke="#fff" stroke-width="1.75"/></svg>`;
+
+const options = [
+  {
+    id: 'A', name: 'Site name leads', status: 'What’s live now',
+    wordmark: 'Reno Business Property', sub: 'Peter Larsen, CCIM', dcgSize: 'small',
+    title: 'Office Space in Reno & Sparks | Reno Business Property',
+    siteName: 'Reno Business Property',
+    kicker: 'RENO BUSINESS PROPERTY',
+    pros: ['Matches the domain.', 'Ranks for the literal phrase “Reno business property.”'],
+    cons: ['Descriptive name: hard to own as a brand, and people won’t search for it.', 'Referrals search your name, which is the second line here.', 'Weakest fit with Nevada’s rule that a salesperson’s ads run in the brokerage’s name: a third name leads, and DCG is the smallest of the three.'],
+  },
+  {
+    id: 'B', name: 'Your name leads', status: 'Recommended',
+    wordmark: 'Peter Larsen, CCIM', sub: 'Reno Business Property', dcgSize: 'medium',
+    title: 'Office Space in Reno & Sparks | Peter Larsen, CCIM',
+    siteName: 'Peter Larsen, CCIM',
+    kicker: 'PETER LARSEN, CCIM',
+    pros: ['Matches how referrals find you: by name.', 'Builds one identity across the site, LinkedIn, DCG, and CCIM.', 'Moves with you if your brokerage or business ever changes.', 'DCG gets its own clear, logo-led spot, which fits the prominence rule.'],
+    cons: ['Your name alone won’t rank for generic searches. The page content still has to do that.', 'The domain no longer matches the wordmark (common for agent sites, and fine).'],
+  },
+  {
+    id: 'C', name: 'DCG leads', status: 'Not recommended',
+    wordmark: 'Dickson Commercial Group', sub: 'Peter Larsen, CCIM', dcgSize: 'large',
+    title: 'Office Space in Reno & Sparks | Dickson Commercial Group',
+    siteName: 'Dickson Commercial Group',
+    kicker: 'DICKSON COMMERCIAL GROUP',
+    pros: ['Strongest possible compliance with the brokerage-name rules.'],
+    cons: ['Reads as a DCG page. Visitors may wonder why it isn’t on dicksoncg.com.', 'Competes with DCG’s own site in search results.', 'You build DCG’s brand rather than yours, and DCG may not want a second site using its name as the lead.'],
+  },
+];
+---
+<Base title="Brand options (draft)" description="Draft brand options for review. Not a public page." noindex>
+  <section class="band">
+    <div class="wrap">
+      <p class="eyebrow">Draft for Peter · not public</p>
+      <h1>Which name leads?</h1>
+      <p class="lede measure">Three options, each shown as a desktop header, a phone header, a footer, a Google result, and a share card. The rest of the site stays the same in all three.</p>
+    </div>
+  </section>
+
+  {options.map((o) => (
+    <section class:list={['band', 'opt', { 'band--granite': o.id === 'B' }]} id={`option-${o.id}`}>
+      <div class="wrap">
+        <div class="opt-head">
+          <h2>Option {o.id}: {o.name}</h2>
+          <span class:list={['pill', { rec: o.id === 'B', no: o.id === 'C' }]}>{o.status}</span>
+        </div>
+
+        <p class="label">Desktop header</p>
+        <div class="mock header">
+          <div class="brand">
+            {o.id === 'C'
+              ? <Image src={dcgBlue} alt="" height={44} densities={[1, 2]} />
+              : <span set:html={mark} />}
+            <div>
+              <p class="wm">{o.wordmark}</p>
+              <p class="sub">{o.sub}{o.id === 'A' && <> <span class="bar" /> <Image src={dcgBlue} alt="" height={18} densities={[1, 2]} class="inline" /> <b>Dickson Commercial Group</b></>}{o.id === 'B' && <> · Commercial real estate, Northern Nevada</>}{o.id === 'C' && <> · Reno Business Property</>}</p>
+            </div>
+          </div>
+          {o.id === 'B' && (
+            <div class="dcg-lockup">
+              <Image src={dcgBlue} alt="" height={36} densities={[1, 2]} />
+              <span>Dickson<br />Commercial Group</span>
+            </div>
+          )}
+          <span class="fake-nav">Owners · Tenants · Property types · Insights · About</span>
+          <span class="fake-btn">Call Peter</span>
+        </div>
+
+        <div class="row">
+          <div>
+            <p class="label">Phone header</p>
+            <div class="mock phone">
+              <div class="brand">
+                {o.id === 'C' ? <Image src={dcgBlue} alt="" height={34} densities={[1, 2]} /> : <span set:html={mark} />}
+                <div>
+                  <p class="wm sm">{o.wordmark}</p>
+                  <p class="sub">{o.id === 'B' ? <><Image src={dcgBlue} alt="" height={14} densities={[1, 2]} class="inline" /> <b>Dickson Commercial Group</b></> : o.id === 'A' ? <>{o.sub} · <b>DCG</b></> : o.sub}</p>
+                </div>
+              </div>
+              <span class="fake-menu">Menu</span>
+            </div>
+          </div>
+
+          <div>
+            <p class="label">Google result</p>
+            <div class="mock serp">
+              <p class="serp-site"><span class="fav" set:html={mark} /> <span><b>{o.siteName}</b><br /><small>renobusinessproperty.com › office-space</small></span></p>
+              <p class="serp-title">{o.title}</p>
+              <p class="serp-desc">Office space in Reno and Sparks: layout, parking, building systems, and lease costs, from a Northern Nevada commercial real estate advisor…</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="row">
+          <div>
+            <p class="label">Footer</p>
+            <div class="mock footer">
+              <Image src={dcgWhite} alt="" height={o.id === 'C' ? 56 : 44} densities={[1, 2]} />
+              <div>
+                <p class="f-name">{o.id === 'C' ? 'Dickson Commercial Group' : o.id === 'B' ? 'Peter Larsen, CCIM' : 'Reno Business Property'}</p>
+                <p class="f-sub">{o.id === 'C' ? 'Peter Larsen, CCIM, Commercial Real Estate Advisor' : o.id === 'B' ? 'Commercial Real Estate Advisor, Dickson Commercial Group' : 'Peter Larsen, CCIM · Dickson Commercial Group'}<br />Nevada license S.195204</p>
+              </div>
+            </div>
+          </div>
+          <div>
+            <p class="label">Share card (LinkedIn, texts)</p>
+            <div class="mock card">
+              <p class="k">{o.kicker}</p>
+              <p class="t">Office space in Reno & Sparks</p>
+              <p class="b">{o.id === 'C' ? 'Peter Larsen, CCIM' : 'Peter Larsen, CCIM'}<br /><small>Dickson Commercial Group</small></p>
+            </div>
+          </div>
+        </div>
+
+        <div class="row proscons">
+          <div><p class="label">For</p><ul>{o.pros.map((p) => <li>{p}</li>)}</ul></div>
+          <div><p class="label">Against</p><ul>{o.cons.map((p) => <li>{p}</li>)}</ul></div>
+        </div>
+      </div>
+    </section>
+  ))}
+</Base>
+
+<style>
+  .opt-head { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; margin-bottom: 1rem; }
+  .opt-head h2 { margin: 0; }
+  .pill { font-family: var(--sans); font-weight: 700; font-size: 0.8rem; padding: 0.3rem 0.6rem 0.2rem; border-radius: 999px; background: var(--color-surface-alt); }
+  .pill.rec { background: var(--color-primary); color: #fff; }
+  .pill.no { background: #f3dcd8; color: #7a2418; }
+  .label { font-family: var(--sans); font-weight: 700; font-size: 0.75rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--color-muted); margin: 1.5rem 0 0.4rem; }
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+  .mock { background: #fff; border: 1px solid var(--color-rule); border-radius: 6px; padding: 0.9rem 1.1rem; font-family: var(--sans); box-shadow: 0 2px 10px rgba(8,41,66,0.06); }
+  .header { display: flex; align-items: center; gap: 1.5rem; border-top: 5px solid var(--color-navy); }
+  .brand { display: flex; align-items: center; gap: 0.7rem; }
+  .brand :global(svg) { display: block; }
+  .wm { margin: 0; font-weight: 800; font-size: 1.2rem; color: var(--color-navy); line-height: 1.1; }
+  .wm.sm { font-size: 1rem; }
+  .sub { margin: 0.2rem 0 0; font-size: 0.8rem; color: var(--color-muted); display: flex; align-items: center; gap: 0.35rem; flex-wrap: wrap; }
+  .sub b { color: var(--color-primary); }
+  .bar { width: 1px; height: 0.9rem; background: var(--color-rule); display: inline-block; }
+  .sub :global(.inline) { height: 18px; width: auto; }
+  .dcg-lockup { display: flex; align-items: center; gap: 0.5rem; padding-left: 1.25rem; border-left: 1px solid var(--color-rule); font-weight: 800; font-size: 0.85rem; line-height: 1.1; color: var(--color-primary); }
+  .fake-nav { margin-left: auto; font-size: 0.85rem; color: var(--color-muted); }
+  .fake-btn { background: var(--color-primary); color: #fff; font-weight: 700; font-size: 0.85rem; padding: 0.5rem 0.8rem; border-radius: 4px; }
+  .phone { display: flex; justify-content: space-between; align-items: center; max-width: 24rem; border-top: 5px solid var(--color-navy); }
+  .fake-menu { border: 2px solid var(--color-navy); border-radius: 4px; padding: 0.3rem 0.6rem 0.2rem; font-weight: 700; font-size: 0.85rem; }
+  .serp { font-family: Arial, sans-serif; }
+  .serp-site { display: flex; gap: 0.6rem; align-items: center; margin: 0 0 0.3rem; font-size: 0.85rem; line-height: 1.2; }
+  .serp-site small { color: #4d5156; }
+  .fav :global(svg) { width: 24px; height: 24px; }
+  .serp-title { color: #1a0dab; font-size: 1.15rem; margin: 0 0 0.25rem; }
+  .serp-desc { color: #4d5156; font-size: 0.85rem; margin: 0; line-height: 1.45; }
+  .footer { display: flex; gap: 1rem; align-items: center; background: var(--color-navy); color: #e8eef4; border: 0; }
+  .f-name { margin: 0; font-weight: 800; color: #fff; }
+  .f-sub { margin: 0.2rem 0 0; font-size: 0.8rem; color: #b9c7d4; }
+  .card { background: var(--color-navy); color: #fff; border-top: 6px solid var(--color-accent); aspect-ratio: 1200 / 630; display: flex; flex-direction: column; justify-content: space-between; max-width: 28rem; }
+  .card .k { margin: 0; color: #8fd3f0; font-weight: 700; font-size: 0.7rem; letter-spacing: 0.12em; }
+  .card .t { margin: 0; font-weight: 800; font-size: 1.5rem; line-height: 1.1; }
+  .card .b { margin: 0; font-weight: 800; font-size: 0.9rem; }
+  .card small { font-weight: 400; color: #b9c7d4; }
+  .proscons ul { margin: 0; padding-left: 1.2em; font-size: 1rem; }
+  .proscons li { margin-bottom: 0.3rem; }
+  @media (max-width: 62rem) { .row { grid-template-columns: 1fr; } .header { flex-wrap: wrap; } .fake-nav { display: none; } }
+</style>
