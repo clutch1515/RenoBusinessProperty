@@ -82,7 +82,7 @@ const areas = p.areas.map(submarketByZone);
     </div>
   </section>
 
-  <RecentWork types={p.dealTypes} limit={3} more band="alt" title={`Recent ${p.typeName.toLowerCase()} work`} />
+  <RecentWork types={p.dealTypes} limit={3} more band="alt" title={p.dealTypes.includes('retail') ? 'Recent retail work' : p.dealTypes.includes('office') ? 'Recent office work' : 'Recent industrial and land work'} />
 
   <section class="band band--granite checklist">
     <div class="wrap row">
