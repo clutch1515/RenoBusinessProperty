@@ -1,16 +1,23 @@
 ---
+import { Image } from 'astro:assets';
 import { site } from '../data/site';
+import dcgWhite from '../assets/images/dcg-logo-white.png';
 const year = new Date().getFullYear();
 ---
 <footer class="site-footer">
   <div class="wrap grid">
     <div class="who">
-      <p class="name">Reno Business Property</p>
-      <p>Commercial real estate guidance for Reno and Sparks property owners, business owners, and investors.</p>
-      <p class="agent">
-        {site.agent}, {site.title}<br />
-        {site.license}
-      </p>
+      <div class="id">
+        <a href={site.brokerageUrl} class="dcg" aria-label="Dickson Commercial Group website">
+          <Image src={dcgWhite} alt="" height={64} densities={[1, 2]} />
+        </a>
+        <div>
+          <p class="name">Peter Larsen, CCIM</p>
+          <p class="firm">{site.title}, <a href={site.brokerageUrl}>Dickson Commercial Group</a></p>
+          <p class="agent">{site.license}</p>
+        </div>
+      </div>
+      <p class="about">Reno Business Property is Peter’s guide to commercial real estate decisions in Reno, Sparks, and the I-80 industrial corridor.</p>
     </div>
 
     <div>
@@ -27,8 +34,19 @@ const year = new Date().getFullYear();
       <ul>
         <li><a href="/property-owners/">Property owners</a></li>
         <li><a href="/tenants-buyers/">Tenants & buyers</a></li>
+        <li><a href="/commercial-property-values/">Property values & investing</a></li>
         <li><a href="/market-insights/">Market insights</a></li>
         <li><a href="/about-contact/">About & contact</a></li>
+      </ul>
+    </nav>
+
+    <nav aria-label="Submarkets">
+      <h2 class="col-head">Submarkets</h2>
+      <ul>
+        <li><a href="/submarkets/midtown-downtown-reno/">MidTown & Downtown</a></li>
+        <li><a href="/submarkets/south-meadows/">South Meadows</a></li>
+        <li><a href="/submarkets/sparks-north-valleys/">Sparks & North Valleys</a></li>
+        <li><a href="/submarkets/tahoe-reno-industrial-center/">Tahoe-Reno Industrial Center</a></li>
       </ul>
     </nav>
   </div>
@@ -47,21 +65,28 @@ const year = new Date().getFullYear();
 </footer>
 
 <style>
-  .site-footer { background: var(--ink); color: #d5dedb; padding: 3.5rem 0 2rem; font-size: 1rem; }
+  .site-footer { background: var(--color-navy); color: var(--color-on-navy); padding: 3.5rem 0 2rem; font-size: 1rem; border-top: 5px solid var(--color-primary); }
   .site-footer a { color: #fff; }
-  .site-footer a:hover { color: #bfe3d3; }
-  .grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 2.5rem; }
-  .name { font-family: var(--sans); font-weight: 800; font-size: 1.2rem; color: #fff; margin-bottom: 0.5rem; }
-  .agent { font-family: var(--sans); font-size: var(--t-sm); color: #aebbb7; }
+  .site-footer a:hover { color: var(--color-link-on-navy); }
+  .site-footer :focus-visible { outline-color: var(--color-link-on-navy); }
+  .grid { display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr; gap: 2.5rem; }
+  .id { display: flex; gap: 1rem; align-items: flex-start; margin-bottom: 1rem; }
+  .dcg { flex: none; }
+  .dcg :global(img) { height: 64px; width: auto; }
+  .id p { margin: 0; }
+  .name { font-family: var(--sans); font-weight: 800; font-size: 1.2rem; color: #fff; margin-bottom: 0.2rem !important; }
+  .firm, .agent { font-family: var(--sans); font-size: var(--t-sm); color: var(--color-on-navy-muted); }
+  .about { color: var(--color-on-navy-muted); max-width: 26rem; }
   .col-head { font-size: 1rem; font-weight: 700; color: #fff; margin-bottom: 0.75rem; }
   ul { list-style: none; padding: 0; margin: 0; }
   li { margin-bottom: 0.35rem; }
   .legal {
     margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid rgba(255,255,255,0.15);
     display: flex; justify-content: space-between; gap: 2rem; flex-wrap: wrap;
-    font-family: var(--sans); font-size: var(--t-sm); color: #aebbb7;
+    font-family: var(--sans); font-size: var(--t-sm); color: var(--color-on-navy-muted);
   }
   .legal p { margin: 0; max-width: 44rem; }
   .sep { margin-inline: 0.5rem; }
-  @media (max-width: 48rem) { .grid { grid-template-columns: 1fr; gap: 1.75rem; } }
+  @media (max-width: 62rem) { .grid { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 40rem) { .grid { grid-template-columns: 1fr; gap: 1.75rem; } }
 </style>

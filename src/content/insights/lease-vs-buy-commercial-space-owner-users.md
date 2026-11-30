@@ -71,6 +71,6 @@ Lease when flexibility and capital matter most. Consider buying when your needs 
 
 - [How to compare commercial spaces beyond the asking rent](/insights/compare-commercial-spaces-beyond-asking-rent/)
 - [Verify that your business use fits the location](/insights/verify-business-use-zoning-reno/)
-- [What is a cap rate, in plain English?](/insights/what-is-a-cap-rate-commercial-real-estate/)
+- [What is a cap rate?](/insights/what-is-a-cap-rate-commercial-real-estate/)
 
 *This article is educational and does not replace legal, tax, accounting, lending, or financial advice.*

@@ -5,6 +5,17 @@ import CtaBand from '../../components/CtaBand.astro';
 import { allArticles, type Article } from '../../lib/articles';
 import { readingMinutes } from '../../lib/reading';
 import { topics, site } from '../../data/site';
+import { Image } from 'astro:assets';
+import headshot from '../../assets/images/peter-larsen-headshot.jpg';
+
+// Audience and property-type pages each topic links to, so every guide connects
+// back into the main site.
+const topicPages: Record<string, { label: string; href: string }[]> = {
+  ownership: [{ label: 'Property owners', href: '/property-owners/' }, { label: 'Commercial property values', href: '/commercial-property-values/' }],
+  leasing: [{ label: 'Tenants & buyers', href: '/tenants-buyers/' }, { label: 'Office space', href: '/office-space/' }],
+  'retail-industrial': [{ label: 'Retail & storefronts', href: '/retail-storefronts/' }, { label: 'Flex & warehouse space', href: '/flex-warehouse-space/' }],
+  'market-updates': [{ label: 'Property owners', href: '/property-owners/' }, { label: 'Market insights', href: '/market-insights/' }],
+};
 
 export async function getStaticPaths() {
   const list = await allArticles();
@@ -15,14 +26,22 @@ const { Content } = await render(entry);
 const d = entry.data;
 const fmt = new Intl.DateTimeFormat('en-US', { dateStyle: 'long', timeZone: 'UTC' });
 const topicLinks = topics.filter((t) => d.topics.includes(t.id));
+const related = [...new Map(d.topics.flatMap((t) => topicPages[t] ?? []).map((p) => [p.href, p])).values()];
+// Search titles: add the site name only when the result still fits in 60 characters.
+const SUFFIX = ' | Reno Business Property';
+const baseTitle = (d.seoTitle ?? d.title).replace(SUFFIX, '');
+const pageTitle = (baseTitle + SUFFIX).length <= 60 ? baseTitle + SUFFIX : baseTitle;
+const url = new URL(`/insights/${entry.id}/`, site.url).href;
 ---
 <Base
-  title={d.seoTitle ? `${d.seoTitle}${d.seoTitle.includes('|') ? '' : ' | Reno Business Property'}` : `${d.title} | Reno Business Property`}
+  title={pageTitle}
   ogTitle={d.title}
   description={d.description}
   type="article"
   published={d.date}
   noindex={d.draft}
+  trail={[{ name: 'Market insights', href: '/market-insights/' }]}
+  crumb={d.title}
 >
   <script slot="head" type="application/ld+json" set:html={JSON.stringify({
     '@context': 'https://schema.org',
@@ -31,9 +50,12 @@ const topicLinks = topics.filter((t) => d.topics.includes(t.id));
     description: d.description,
     datePublished: d.date.toISOString(),
     dateModified: (d.updated ?? d.date).toISOString(),
-    author: { '@type': 'Person', name: 'Peter Larsen, CCIM' },
-    publisher: { '@type': 'Organization', name: site.name, url: site.url },
-    mainEntityOfPage: new URL(`/insights/${entry.id}/`, site.url).href,
+    image: new URL(`/og/insights/${entry.id}.png`, site.url).href,
+    author: { '@id': `${site.url}/#peter` },
+    publisher: { '@id': `${site.url}/#business` },
+    mainEntityOfPage: url,
+    url,
+    inLanguage: 'en-US',
   })} />
 
   <article class="wrap article">
@@ -52,11 +74,29 @@ const topicLinks = topics.filter((t) => d.topics.includes(t.id));
     </header>
 
     <div class="body">
-      <div class="prose">
-        <Content />
+      <div class="prose-col">
+        <div class="prose">
+          <Content />
+        </div>
+
+        {related.length > 0 && (
+          <nav class="related" aria-label="Related pages">
+            <p class="rel-head">More on this topic</p>
+            <ul>{related.map((r) => <li><a href={r.href}>{r.label}</a></li>)}</ul>
+          </nav>
+        )}
+
+        <aside class="bio" aria-label="About the author">
+          <Image src={headshot} alt="Peter Larsen, CCIM" width={96} height={93} densities={[1, 2]} class="bio-photo" />
+          <div>
+            <p class="bio-name">Peter Larsen, CCIM</p>
+            <p class="bio-text">Commercial real estate associate with <a href={site.brokerageUrl}>Dickson Commercial Group</a> in Reno, working with property owners, tenants, and investors across Reno and Sparks. {site.license}.</p>
+            <p class="bio-links"><a href="/about-contact/">About Peter</a> · <a href={site.phoneHref}>{site.phone}</a></p>
+          </div>
+        </aside>
       </div>
       <aside class="side" aria-label="Contact Peter">
-        <p class="side-head">Working through this for a real property?</p>
+        <p class="side-head">Weighing this for a real property?</p>
         <p>Peter Larsen, CCIM, works with Reno and Sparks owners, tenants, and buyers.</p>
         <a class="btn" href={site.phoneHref}>Call {site.phone}</a>
         <a class="mail" href={`mailto:${site.email}?subject=${encodeURIComponent('Question about: ' + d.title)}`}>Email Peter</a>
@@ -73,15 +113,27 @@ const topicLinks = topics.filter((t) => d.topics.includes(t.id));
 
 <style>
   .article { padding-block: clamp(2.5rem, 6vw, 4rem); }
-  .head { max-width: 48rem; margin-bottom: 2.5rem; padding-bottom: 2rem; border-bottom: 2px solid var(--ink); }
+  .head { max-width: 48rem; margin-bottom: 2.5rem; padding-bottom: 2rem; border-bottom: 2px solid var(--color-text); }
   .head h1 { font-size: clamp(2rem, 4.4vw, var(--t-2xl)); }
   .crumbs { margin-bottom: 1rem; }
   .byline { margin: 1rem 0 0; }
   .body { display: grid; grid-template-columns: minmax(0, var(--measure)) minmax(0, 17rem); gap: clamp(2rem, 6vw, 5rem); align-items: start; }
-  .side { position: sticky; top: 2rem; border-top: 6px solid var(--green); background: var(--granite); padding: 1.4rem 1.4rem 1.5rem; font-size: 1rem; }
+  .related { margin-top: 2.5rem; padding-top: 1.25rem; border-top: 1px solid var(--color-rule); font-family: var(--sans); }
+  .rel-head { font-weight: 800; margin: 0 0 0.5rem; }
+  .related ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .related a { display: inline-block; padding: 0.45rem 0.8rem 0.35rem; border: 2px solid var(--color-primary); border-radius: 999px; text-decoration: none; font-weight: 700; font-size: 0.95rem; }
+  .related a:hover { background: var(--color-primary-tint); }
+  .bio { display: flex; gap: 1.1rem; align-items: flex-start; margin-top: 2.5rem; padding: 1.25rem; background: var(--color-surface); border-left: 5px solid var(--color-primary); border-radius: 0 var(--radius) var(--radius) 0; max-width: var(--measure); }
+  .bio :global(.bio-photo) { width: 96px; height: auto; border-radius: 50%; flex: none; }
+  .bio p { margin: 0; }
+  .bio-name { font-family: var(--sans); font-weight: 800; font-size: var(--t-md); }
+  .bio-text { font-size: 1rem; color: var(--color-muted); margin: 0.25rem 0 0.4rem !important; }
+  .bio-links { font-family: var(--sans); font-weight: 700; font-size: 0.95rem; }
+  @media (max-width: 30rem) { .bio { flex-direction: column; } }
+  .side { position: sticky; top: 2rem; border-top: 6px solid var(--color-primary); background: var(--color-surface-alt); padding: 1.4rem 1.4rem 1.5rem; font-size: 1rem; }
   .side-head { font-family: var(--sans); font-weight: 750; font-size: var(--t-md); line-height: 1.25; }
-  .side p { color: var(--ink-soft); }
-  .side-head { color: var(--ink) !important; }
+  .side p { color: var(--color-muted); }
+  .side-head { color: var(--color-text) !important; }
   .side .btn { width: 100%; justify-content: center; }
   .mail { display: block; margin-top: 0.9rem; text-align: center; font-family: var(--sans); font-weight: 700; }
   @media (max-width: 62rem) {

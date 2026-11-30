@@ -1,0 +1,122 @@
+---
+// Exit-cap sensitivity table. Rebuilds the table from the 2026-11-24 exit cap article
+// for any NOI, entry cap rate, NOI growth, and step size. Plain JavaScript, no framework.
+// Defaults reproduce the article's hypothetical Sparks retail center.
+interface Props { id?: string }
+const { id = 'exit-cap' } = Astro.props;
+const fmt = (n: number) => '$' + Math.round(n).toLocaleString('en-US');
+const pct = (n: number) => (n > 0 ? '+' : '') + n.toFixed(1) + '%';
+// Server-rendered default rows so the table is readable before (or without) JavaScript.
+const rows = [0, 1, 2, 3, 4].map((i) => {
+  const cap = 6.5 + i * 0.25, base = 150000 / 0.065;
+  const flat = 150000 / (cap / 100), grown = 165000 / (cap / 100);
+  return { cap: cap.toFixed(2) + '%', flat: fmt(flat), fc: pct((flat / base - 1) * 100), grown: fmt(grown), gc: pct((grown / base - 1) * 100), fneg: flat < base - 0.5, gneg: grown < base - 0.5 };
+});
+---
+<section class="tool" id={id} aria-labelledby={`${id}-h`} data-exit-cap>
+  <h3 id={`${id}-h`} class="tool-h">Exit cap sensitivity table</h3>
+  <p class="tool-intro">Change the inputs to see how the sale value moves as the exit cap rate rises.</p>
+
+  <div class="fields">
+    <label class="field">
+      <span>Starting NOI (annual)</span>
+      <span class="input"><span class="unit">$</span><input data-in="noi" type="text" inputmode="decimal" value="150,000" autocomplete="off" /></span>
+    </label>
+    <label class="field">
+      <span>Purchase cap rate</span>
+      <span class="input"><input data-in="cap" type="text" inputmode="decimal" value="6.5" autocomplete="off" /><span class="unit">%</span></span>
+    </label>
+    <label class="field">
+      <span>NOI growth by sale</span>
+      <span class="input"><input data-in="growth" type="text" inputmode="decimal" value="10" autocomplete="off" /><span class="unit">%</span></span>
+    </label>
+    <label class="field">
+      <span>Step between rows</span>
+      <span class="input select"><select data-in="step">
+        <option value="0.25" selected>0.25% (25 bps)</option>
+        <option value="0.5">0.50% (50 bps)</option>
+      </select></span>
+    </label>
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <caption class="visually-hidden">Indicated sale value at each exit cap rate, with flat and growing NOI</caption>
+      <thead>
+        <tr>
+          <th scope="col">Exit cap rate</th>
+          <th scope="col">Value, <span data-out="flat-noi">NOI flat at $150,000</span></th>
+          <th scope="col">Change</th>
+          <th scope="col">Value, <span data-out="grown-noi">NOI grows to $165,000</span></th>
+          <th scope="col">Change</th>
+        </tr>
+      </thead>
+      <tbody data-out="rows">
+        {rows.map((r) => (
+          <tr><th scope="row">{r.cap}</th><td>{r.flat}</td><td class:list={{ neg: r.fneg }}>{r.fc}</td><td>{r.grown}</td><td class:list={{ neg: r.gneg }}>{r.gc}</td></tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <p class="tool-note" aria-live="polite" data-out="note">Change is measured from the starting value of $2,307,692 ($150,000 ÷ 6.50%).</p>
+  <p class="tool-note">Hypothetical figures for illustration only, not current market cap rates. Run real scenarios with current comparable sales.</p>
+</section>
+
+<script>
+  const fmt = (n: number) => '$' + Math.round(n).toLocaleString('en-US');
+  const pct = (n: number) => (n > 0.05 ? '+' : '') + (Math.abs(n) < 0.05 ? '0.0' : n.toFixed(1)) + '%';
+  const num = (s: string) => { const n = parseFloat(s.replace(/[$,%\s]/g, '')); return Number.isFinite(n) ? n : NaN; };
+
+  document.querySelectorAll<HTMLElement>('[data-exit-cap]').forEach((root) => {
+    const get = (k: string) => root.querySelector<HTMLInputElement | HTMLSelectElement>(`[data-in="${k}"]`)!.value;
+    const out = (k: string) => root.querySelector<HTMLElement>(`[data-out="${k}"]`)!;
+
+    function update() {
+      const noi = num(get('noi')), cap = num(get('cap')), growth = num(get('growth')), step = num(get('step'));
+      if (!(noi > 0 && cap > 0 && growth > -100 && step > 0)) { out('note').textContent = 'Enter a positive NOI and cap rate.'; return; }
+      const grownNoi = noi * (1 + growth / 100);
+      const base = noi / (cap / 100);
+      out('flat-noi').textContent = `NOI flat at ${fmt(noi)}`;
+      out('grown-noi').textContent = `NOI ${growth >= 0 ? 'grows' : 'falls'} to ${fmt(grownNoi)}`;
+      const tbody = out('rows');
+      tbody.replaceChildren();
+      for (let i = 0; i < 5; i++) {
+        const c = cap + i * step;
+        const flat = noi / (c / 100), grown = grownNoi / (c / 100);
+        const fc = (flat / base - 1) * 100, gc = (grown / base - 1) * 100;
+        const tr = document.createElement('tr');
+        const th = document.createElement('th'); th.scope = 'row'; th.textContent = c.toFixed(2) + '%'; tr.append(th);
+        for (const [text, neg] of [[fmt(flat), false], [pct(fc), fc < -0.05], [fmt(grown), false], [pct(gc), gc < -0.05]] as [string, boolean][]) {
+          const td = document.createElement('td'); td.textContent = text; if (neg) td.className = 'neg'; tr.append(td);
+        }
+        tbody.append(tr);
+      }
+      out('note').textContent = `Change is measured from the starting value of ${fmt(base)} (${fmt(noi)} ÷ ${cap.toFixed(2)}%).`;
+    }
+    root.addEventListener('input', update);
+    root.addEventListener('change', update);
+  });
+</script>
+
+<style>
+  .tool { margin: 2rem 0; padding: 1.5rem 1.5rem 1.25rem; background: var(--color-surface); border: 1px solid var(--color-rule); border-top: 5px solid var(--color-primary); border-radius: 0 0 var(--radius) var(--radius); font-family: var(--sans); }
+  .tool-h { font-size: var(--t-md); margin: 0 0 0.25rem; }
+  .tool-intro, .tool-note { font-size: 0.95rem; color: var(--color-muted); margin: 0 0 1rem; }
+  .tool-note { margin: 0.5rem 0 0; font-size: 0.85rem; }
+  .fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+  .field { display: flex; flex-direction: column; gap: 0.35rem; font-size: 0.9rem; font-weight: 700; color: var(--color-text); }
+  .input { display: flex; align-items: center; background: #fff; border: 2px solid #8794a3; border-radius: var(--radius); padding: 0 0.6rem; }
+  .input:focus-within { border-color: var(--color-primary); outline: 3px solid var(--color-primary-tint); }
+  .input input, .input select { border: 0; outline: 0; width: 100%; min-width: 0; padding: 0.65rem 0.2rem 0.55rem; font: inherit; font-size: 1.05rem; font-weight: 700; color: var(--color-text); background: transparent; }
+  .unit { color: var(--color-muted); font-weight: 700; }
+  .table-wrap { overflow-x: auto; margin-top: 1.25rem; }
+  /* :global because the rows are rebuilt in the browser; .tool keeps it contained */
+  .tool :global(table) { width: 100%; border-collapse: collapse; font-size: 0.95rem; background: #fff; margin: 0; display: table; white-space: normal; }
+  .tool :global(table th), .tool :global(table td) { text-align: right; padding: 0.6rem 0.7rem; border-bottom: 1px solid var(--color-rule); white-space: nowrap; font-family: var(--sans); }
+  .tool :global(thead th) { font-size: 0.85rem; font-weight: 700; color: var(--color-muted); vertical-align: bottom; white-space: normal; }
+  .tool :global(th[scope='row']), .tool :global(thead th:first-child) { text-align: left; font-weight: 700; }
+  .tool :global(tbody tr:first-child) { background: var(--color-primary-tint); }
+  .tool :global(td.neg) { color: #9b2c1f; }
+  @media (max-width: 40rem) { .tool :global(table) { display: table; } }
+  @media (max-width: 40rem) { .fields { grid-template-columns: 1fr; } }
+</style>

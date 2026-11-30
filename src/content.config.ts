@@ -2,10 +2,11 @@ import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 
-// One Markdown file per article in src/content/insights/.
+// One Markdown file per article in src/content/insights/. Use .mdx only when an
+// article embeds an interactive tool (see the cap rate and exit cap articles).
 // The file name becomes the URL: what-is-a-cap-rate.md -> /insights/what-is-a-cap-rate/
 const insights = defineCollection({
-  loader: glob({ pattern: '**/*.md', base: './src/content/insights' }),
+  loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/insights' }),
   schema: z.object({
     title: z.string(),
     seoTitle: z.string().optional(),   // <title> tag if different from the headline

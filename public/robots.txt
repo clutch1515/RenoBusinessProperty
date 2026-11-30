@@ -1,3 +1,4 @@
+# Reno Business Property: every public page may be crawled, including by AI search tools.
 User-agent: *
 Allow: /
 

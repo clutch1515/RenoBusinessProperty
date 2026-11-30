@@ -2,7 +2,7 @@
 title: "What Does NNN Mean in a Commercial Lease?"
 seoTitle: "What Does NNN Mean in a Commercial Lease? | Reno Business Property"
 description: "Triple-net (NNN) leases in plain English: what taxes, insurance, and CAM charges include, and how Reno-area tenants should compare the total cost of space."
-summary: "A plain-English explanation of triple-net rent and the questions tenants should ask before comparing spaces."
+summary: "What triple-net rent covers, and the questions Reno and Sparks tenants should ask before comparing spaces."
 date: "2026-10-11"
 topics: ["leasing"]
 draft: false

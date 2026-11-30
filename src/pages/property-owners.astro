@@ -6,6 +6,9 @@ import Pair from '../components/Pair.astro';
 import ArticleList from '../components/ArticleList.astro';
 import CtaBand from '../components/CtaBand.astro';
 import FinePrint from '../components/FinePrint.astro';
+import Faq from '../components/Faq.astro';
+import Testimonials from '../components/Testimonials.astro';
+import { ownerFaqs } from '../data/faqs';
 import { site } from '../data/site';
 import { articlesById } from '../lib/articles';
 
@@ -15,9 +18,9 @@ const guides = await articlesById([
 ]);
 ---
 <Base
-  title="Landlord & Owner Representation, Reno | Reno Business Property"
+  title="Sell, Lease, or Hold Commercial Property in Reno"
   ogTitle="Sell, hold, or renew? Start with the numbers."
-  description="Guidance and landlord, leasing, and sale representation for Reno and Sparks owners of retail, flex, and office property deciding to lease, renew, sell, or hold."
+  description="Leasing and sale representation for Reno and Sparks owners of retail, flex, and office property deciding whether to lease, renew, sell, or hold."
 >
   <PageHero
     title="Sell, hold, or renew? Start with the numbers."
@@ -26,7 +29,9 @@ const guides = await articlesById([
       { label: 'Discuss your property', href: site.phoneHref },
       { label: 'Find your starting point', href: '#owner-decisions', quiet: true },
     ]}
-    art="owners"
+    image="rbp-property-owners.jpg"
+    alt="Illustrative image: brass keys resting on a printed site plan beside a navy leather portfolio on a walnut table."
+    eyebrow="For property owners"
   />
 
   <section id="owner-decisions" class="band band--granite">
@@ -36,7 +41,7 @@ const guides = await articlesById([
       <Rows items={[
         { q: 'Sell or keep holding?', text: 'Compare likely sale proceeds with income, capital needs, financing, and the time you want to keep owning.', href: '/insights/sell-or-hold-commercial-property/', cta: 'Compare selling and holding' },
         { q: 'Renew or find a new tenant?', text: 'Put a renewal beside a realistic vacancy scenario, including downtime, improvements, and re-leasing costs.', href: '/insights/commercial-tenant-renewal-questions-property-owners/', cta: 'Review the renewal questions' },
-        { q: 'What will help the space compete?', text: 'Work through condition, use, pricing, and operating costs before spending money on the wrong improvements.', href: '/insights/prepare-vacant-commercial-space-to-lease/', cta: 'Prepare a space to lease' },
+        { q: 'What will help the space compete?', text: 'Weigh condition, use, pricing, and operating costs before spending money on the wrong improvements.', href: '/insights/prepare-vacant-commercial-space-to-lease/', cta: 'Prepare a space to lease' },
       ]} />
     </div>
   </section>
@@ -74,6 +79,15 @@ const guides = await articlesById([
     </div>
   </section>
 
+  <section class="band band--granite">
+    <div class="wrap">
+      <h2>Questions owners ask first</h2>
+      <Faq items={ownerFaqs} />
+    </div>
+  </section>
+
+  <Testimonials />
+
   <CtaBand
     title="What is the next decision for your property?"
     text="Send me the address and a few lines about what you are weighing. We can identify the information to gather and the next practical step."
@@ -85,9 +99,9 @@ const guides = await articlesById([
 </Base>
 
 <style>
-  .note { margin-top: 2rem; color: var(--ink-soft); }
+  .note { margin-top: 2rem; color: var(--color-muted); }
   .guides { display: grid; grid-template-columns: minmax(0, 20rem) minmax(0, 1fr); gap: 3rem; }
-  .guides p { color: var(--ink-soft); }
+  .guides p { color: var(--color-muted); }
   .strong { font-family: var(--sans); font-weight: 700; }
   @media (max-width: 62rem) { .guides { grid-template-columns: 1fr; gap: 1.5rem; } }
 </style>

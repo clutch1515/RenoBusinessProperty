@@ -14,10 +14,10 @@ const { items } = Astro.props;
   ))}
 </ul>
 <style>
-  .rows { list-style: none; margin: 2rem 0 0; padding: 0; border-top: 2px solid var(--ink); }
-  li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr) minmax(0, 0.8fr); gap: 0.5rem 2.5rem; align-items: baseline; padding: 1.6rem 0; border-bottom: 1px solid var(--rule); }
+  .rows { list-style: none; margin: 2rem 0 0; padding: 0; border-top: 2px solid var(--color-text); }
+  li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr) minmax(0, 0.8fr); gap: 0.5rem 2.5rem; align-items: baseline; padding: 1.6rem 0; border-bottom: 1px solid var(--color-rule); }
   h3 { font-size: var(--t-lg); margin: 0; }
-  p { margin: 0; color: var(--ink-soft); }
+  p { margin: 0; color: var(--color-muted); }
   a { font-family: var(--sans); font-weight: 700; justify-self: end; text-align: right; }
   @media (max-width: 62rem) { li { grid-template-columns: 1fr; } a { justify-self: start; text-align: left; } }
 </style>

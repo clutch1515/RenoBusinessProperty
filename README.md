@@ -21,6 +21,18 @@ Static site built with [Astro](https://astro.build), hosted on Cloudflare Pages.
    ```
 3. Commit and push. Cloudflare rebuilds and publishes in about a minute.
 
+Each article gets a social share image and an `llms.txt` entry automatically.
+Titles over 60 characters drop the " | Reno Business Property" suffix on their own.
+
+## Where things live
+
+- Colors and fonts: `src/styles/global.css` (the `--color-*` tokens at the top)
+- Contact details: `src/data/site.ts`
+- FAQ answers: `src/data/faqs.ts`
+- Submarket pages and the homepage map: `src/data/submarkets.ts`
+- Testimonials: `src/data/testimonials.ts` (the section stays hidden while the list is empty)
+- Calculators: `src/components/tools/`. The two articles that embed them are `.mdx` files.
+
 ## Images
 
 Put photos in `src/assets/images/` and reference them by file name. They are

@@ -8,7 +8,7 @@ const { disclaimer, credit } = Astro.props;
   {credit && <p set:html={credit} />}
 </aside>
 <style>
-  .fine { padding-block: 1.75rem; font-family: var(--sans); font-size: var(--t-sm); color: var(--ink-soft); }
+  .fine { padding-block: 1.75rem; font-family: var(--sans); font-size: var(--t-sm); color: var(--color-muted); }
   .fine p { max-width: 52rem; margin: 0 0 0.5rem; }
-  .fine :global(a) { color: var(--ink-soft); }
+  .fine :global(a) { color: var(--color-muted); }
 </style>

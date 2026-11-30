@@ -16,7 +16,7 @@ const sections = topics
   .filter((s) => s.articles.length > 0);
 ---
 <Base
-  title="Reno Commercial Real Estate Insights | Reno Business Property"
+  title="Reno Commercial Real Estate Guides & Market Notes"
   ogTitle="Make sense of the market. Make a better decision."
   description="Commercial real estate market updates and practical guides for Reno, Sparks, and Northern Nevada property owners, tenants, and buyers."
 >
@@ -27,7 +27,10 @@ const sections = topics
       { label: 'Browse practical guides', href: '#guide-library' },
       { label: 'Get monthly market notes', href: '#monthly-updates', quiet: true },
     ]}
-    art="skyline"
+    image="rbp-market-insights.jpg"
+    alt="Illustrative image: a high-desert valley at dawn with layered blue haze and a snow-dusted ridge in the distance."
+    caption="Illustrative image."
+    eyebrow="Market insights"
   />
 
   <section class="band band--granite">
@@ -79,7 +82,7 @@ const sections = topics
   .split { display: grid; grid-template-columns: minmax(0, 18rem) minmax(0, 1fr); gap: 3rem; }
   .topic { margin-top: 3rem; }
   .topic h3 { font-size: var(--t-lg); }
-  .topic p { color: var(--ink-soft); }
+  .topic p { color: var(--color-muted); }
   .ask { font-family: var(--sans); font-size: var(--t-md); margin: 0; }
   .ask a { font-weight: 700; margin-left: 0.25rem; }
   @media (max-width: 62rem) { .split { grid-template-columns: 1fr; gap: 1rem; } }

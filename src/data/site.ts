@@ -31,6 +31,6 @@ export const nav = [
 export const topics = [
   { id: 'market-updates', label: 'Market updates', blurb: 'What changed in the Reno and Sparks market, with sources.' },
   { id: 'leasing', label: 'Leasing & business space', blurb: 'Compare locations, occupancy costs, and lease terms.' },
-  { id: 'ownership', label: 'Property ownership', blurb: 'Work through value, renewals, improvements, and timing.' },
+  { id: 'ownership', label: 'Property ownership', blurb: 'Value, renewals, improvements, and timing for owners.' },
   { id: 'retail-industrial', label: 'Retail & flex', blurb: 'Check whether the space fits the operation.' },
 ] as const;

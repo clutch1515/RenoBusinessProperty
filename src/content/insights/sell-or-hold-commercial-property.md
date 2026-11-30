@@ -2,7 +2,7 @@
 title: "Sell or Hold? How to Compare the Options for a Commercial Property"
 seoTitle: "Sell or Hold Commercial Property? | Reno Business Property"
 description: "How Reno and Sparks commercial property owners can compare selling now with holding for income, using the same time frame and realistic assumptions."
-summary: "A plain-English framework for commercial property owners deciding whether to sell now or keep holding for income."
+summary: "A framework for commercial property owners deciding whether to sell now or keep holding for income."
 date: "2026-10-12"
 topics: ["ownership"]
 draft: false
@@ -82,7 +82,7 @@ If you are weighing a sale in Reno or Sparks, [discuss a sell-or-hold comparison
 ### Related guides
 
 - [Preparing for a commercial property value review](/insights/prepare-commercial-property-value-review/)
-- [What is a cap rate, in plain English?](/insights/what-is-a-cap-rate-commercial-real-estate/)
+- [What is a cap rate?](/insights/what-is-a-cap-rate-commercial-real-estate/)
 - [Five questions before renewing a commercial tenant](/insights/commercial-tenant-renewal-questions-property-owners/)
 
 *This article is educational and does not replace legal, tax, accounting, appraisal, or financial advice.*

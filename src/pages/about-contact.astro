@@ -2,28 +2,32 @@
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import FinePrint from '../components/FinePrint.astro';
+import Testimonials from '../components/Testimonials.astro';
 import { site } from '../data/site';
 const mail = `mailto:${site.email}?subject=${encodeURIComponent('Reno Business Property inquiry')}`;
 ---
 <Base
-  title="About Peter Larsen, CCIM | Reno Business Property"
-  ogTitle="Bring the question. We’ll work through it."
+  title="Peter Larsen, CCIM | Reno Commercial Real Estate"
+  ogTitle="Peter Larsen, CCIM"
   description="Peter Larsen, CCIM, is an associate with Dickson Commercial Group working with commercial property owners, tenants, and buyers in Reno and Northern Nevada."
 >
   <PageHero
-    title="Bring the question. We’ll work through it."
-    lede="A property, a lease, or a possible move. Start with what you know and the decision you are trying to make."
+    title="Peter Larsen, CCIM"
+    lede="Commercial real estate associate with Dickson Commercial Group, working with property owners, tenants, and investors across Reno, Sparks, and the I-80 corridor. Bring the property, the lease, or the question."
     actions={[
       { label: `Call ${site.phone}`, href: site.phoneHref },
       { label: 'Email Peter', href: mail, quiet: true },
     ]}
-    art="valley"
+    image="peter-larsen-headshot.jpg"
+    alt="Peter Larsen, CCIM"
+    ratio="1198 / 1164"
+    eyebrow="About & contact"
   />
 
   <section class="band band--granite">
     <div class="wrap about">
       <div class="bio">
-        <h2>Peter Larsen, CCIM</h2>
+        <h2>Background</h2>
         <p class="meta creds">{site.title}, {site.brokerage}<br />Nevada Real Estate License S.195204</p>
         <p>Peter’s interest in commercial real estate began in 2014 while purchasing a personal investment. Since then, he has continued to build his experience while working with commercial property owners, tenants, and buyers across Northern Nevada.</p>
         <p>The purpose of this site is straightforward: help people understand commercial property decisions before they are asked to make them.</p>
@@ -53,22 +57,25 @@ const mail = `mailto:${site.email}?subject=${encodeURIComponent('Reno Business P
     </div>
   </section>
 
+  <Testimonials />
+
   <FinePrint
     disclaimer="Information on this website is educational and is not legal, tax, appraisal, engineering, environmental, or zoning advice. Brokerage services are provided through Dickson Commercial Group."
   />
 </Base>
 
 <style>
+  :global(.page-hero .photo) { max-width: 26rem; justify-self: center; width: 100%; }
   .about { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: clamp(2rem, 5vw, 4.5rem); align-items: start; }
   .bio p { max-width: var(--measure); }
   .creds { margin-bottom: 1.5rem; }
   .strong { font-family: var(--sans); font-weight: 700; }
-  .direct { background: var(--paper); border-top: 6px solid var(--green); padding: 1.75rem; scroll-margin-top: 2rem; }
+  .direct { background: var(--color-paper); border-top: 6px solid var(--color-primary); padding: 1.75rem; scroll-margin-top: 2rem; }
   .direct h2 { font-size: var(--t-lg); }
   dl { margin: 0 0 1.25rem; display: grid; grid-template-columns: auto 1fr; gap: 0.6rem 1.25rem; }
-  dt { font-family: var(--sans); font-weight: 700; font-size: var(--t-sm); color: var(--ink-soft); padding-top: 0.2rem; }
+  dt { font-family: var(--sans); font-weight: 700; font-size: var(--t-sm); color: var(--color-muted); padding-top: 0.2rem; }
   dd { margin: 0; }
   dd a { font-family: var(--sans); font-weight: 700; font-size: var(--t-md); word-break: break-word; }
-  .hint { color: var(--ink-soft); font-size: 1rem; margin: 0; }
+  .hint { color: var(--color-muted); font-size: 1rem; margin: 0; }
   @media (max-width: 62rem) { .about { grid-template-columns: 1fr; } }
 </style>

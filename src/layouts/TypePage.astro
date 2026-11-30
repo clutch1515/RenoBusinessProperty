@@ -6,28 +6,42 @@ import Checks from '../components/Checks.astro';
 import Pair from '../components/Pair.astro';
 import CtaBand from '../components/CtaBand.astro';
 import FinePrint from '../components/FinePrint.astro';
+import ArticleList from '../components/ArticleList.astro';
+import Testimonials from '../components/Testimonials.astro';
 import { site } from '../data/site';
+import { submarketByZone } from '../data/submarkets';
+import { articlesById } from '../lib/articles';
 
 interface Props {
   seoTitle: string; description: string;
   title: string; lede: string; primary?: { label: string; href: string };
-  art: import('../components/Art.astro').ArtName;
+  image: string; alt: string; caption?: string;
+  /** Article ids for the related-guides list */
+  guides: string[];
+  /** Submarkets where this property type is common */
+  areas: ('downtown' | 'meadows' | 'sparks' | 'tric')[];
+  typeName: string;
   checks: { h: string; text: string }[];
   business: string; owner: string;
   checklist: { label: string; href: string };
   credit?: string;
 }
 const p = Astro.props;
+const guides = await articlesById(p.guides);
+const areas = p.areas.map(submarketByZone);
 ---
 <Base title={p.seoTitle} ogTitle={p.title} description={p.description}>
   <PageHero
     title={p.title}
     lede={p.lede}
     actions={[
-      p.primary ?? { label: 'Talk through your requirements', href: site.phoneHref },
+      p.primary ?? { label: `Call Peter: ${site.phone}`, href: site.phoneHref },
       { label: 'See what to check', href: '#property-checks', quiet: true },
     ]}
-    art={p.art}
+    image={p.image}
+    alt={p.alt}
+    caption={p.caption}
+    eyebrow="Property types"
   />
 
   <section id="property-checks" class="band band--granite">
@@ -49,6 +63,24 @@ const p = Astro.props;
 
   <slot />
 
+  <section class="band">
+    <div class="wrap split">
+      <div>
+        <h2>Where to look</h2>
+        <p class="muted">{p.typeName} is most common in these submarkets.</p>
+        <ul class="areas">
+          {areas.map((a) => <li><a href={`/submarkets/${a.slug}/`}>{a.name}</a></li>)}
+        </ul>
+      </div>
+      <div>
+        <h2 class="visually-hidden">Related guides</h2>
+        <ArticleList articles={guides} />
+      </div>
+    </div>
+  </section>
+
+  <Testimonials />
+
   <section class="band band--granite checklist">
     <div class="wrap row">
       <h2>Get the questions on paper.</h2>
@@ -58,7 +90,7 @@ const p = Astro.props;
 
   <CtaBand
     title="Have a space or property in mind?"
-    text="Send the address or preferred area, the intended use, your approximate size, and timing. We can work through the next step."
+    text="Send the address or preferred area, the intended use, your approximate size, and timing. Peter will tell you what to verify first and what comparable space is going for now."
   />
   <FinePrint
     disclaimer="Information is educational. Brokerage services are provided through Dickson Commercial Group. Confirm use, physical specifications, and approval requirements for the specific property."
@@ -70,4 +102,10 @@ const p = Astro.props;
   .checklist { padding-block: clamp(2.5rem, 5vw, 3.5rem); }
   .row { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; flex-wrap: wrap; }
   .row h2 { margin: 0; }
+  .split { display: grid; grid-template-columns: minmax(0, 18rem) minmax(0, 1fr); gap: 3rem; }
+  .muted { color: var(--color-muted); }
+  .areas { list-style: none; margin: 1rem 0 0; padding: 0; }
+  .areas li { margin-bottom: 0.5rem; }
+  .areas a { font-family: var(--sans); font-weight: 700; }
+  @media (max-width: 62rem) { .split { grid-template-columns: 1fr; gap: 1.5rem; } }
 </style>

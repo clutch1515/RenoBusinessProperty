@@ -6,6 +6,7 @@ import ArticleList from '../components/ArticleList.astro';
 import Newsletter from '../components/Newsletter.astro';
 import CtaBand from '../components/CtaBand.astro';
 import Art from '../components/Art.astro';
+import Testimonials from '../components/Testimonials.astro';
 import { site } from '../data/site';
 import { articlesById } from '../lib/articles';
 
@@ -43,25 +44,25 @@ const types = [
 ];
 ---
 <Base
-  title="Reno & Sparks Commercial Real Estate | Reno Business Property"
+  title="Reno & Sparks Commercial Real Estate | Peter Larsen, CCIM"
   ogTitle="Clear advice for your next commercial property decision"
-  description="Plain-English commercial real estate guidance for property owners, tenants, and buyers in Reno, Sparks, and Northern Nevada, from Peter Larsen, CCIM."
+  description="Commercial real estate guidance for Reno and Sparks property owners, tenants, and investors from Peter Larsen, CCIM, with Dickson Commercial Group."
 >
   <section class="hero">
     <div class="wrap hero-grid">
       <div class="hero-copy">
+        <p class="eyebrow">Reno · Sparks · the I-80 corridor</p>
         <h1>Clear advice for your next commercial property decision.</h1>
         <p class="lede">
           Buying, leasing, selling, or deciding what comes next? Peter Larsen, CCIM, helps Reno and Sparks
           owners, businesses, and investors compare the options and understand the numbers.
         </p>
         <div class="actions">
-          <a class="btn" href={site.phoneHref}>Talk through your decision</a>
+          <a class="btn" href={site.phoneHref}>Call Peter: {site.phone}</a>
           <a class="btn btn--quiet" href="#decision-paths">Choose your starting point</a>
         </div>
-        <p class="meta who">Peter Larsen, CCIM, Dickson Commercial Group</p>
       </div>
-      <div class="hero-map">
+      <div class="hero-map" id="submarkets">
         <SubmarketMap />
       </div>
     </div>
@@ -88,8 +89,8 @@ const types = [
         ))}
       </ul>
       <p class="compare">
-        Weighing South Meadows against Sparks, or Downtown against the TRIC corridor?
-        <a href="/about-contact/#inquiry">Talk through a location comparison</a>
+        Weighing <a href="/submarkets/south-meadows/">South Meadows</a> against <a href="/submarkets/sparks-north-valleys/">Sparks</a>, or <a href="/submarkets/midtown-downtown-reno/">Downtown</a> against the <a href="/submarkets/tahoe-reno-industrial-center/">TRIC corridor</a>?
+        <a href="/about-contact/#inquiry">Compare locations with Peter</a>
       </p>
     </div>
   </section>
@@ -102,12 +103,14 @@ const types = [
     <div class="wrap guides">
       <div class="guides-head">
         <h2>A useful place to start</h2>
-        <p>Plain-English guides to the numbers, costs, and terms behind a commercial property decision.</p>
+        <p>Guides to the numbers, costs, and lease terms behind a commercial property decision, written for Reno and Sparks.</p>
         <a href="/market-insights/">Browse all guides and market insights</a>
       </div>
       <ArticleList articles={guides} />
     </div>
   </section>
+
+  <Testimonials />
 
   <Newsletter />
 
@@ -122,21 +125,20 @@ const types = [
   .hero-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: clamp(2rem, 5vw, 4.5rem); align-items: center; }
   .hero-copy h1 { max-width: 14ch; }
   .hero-copy .lede { max-width: 32rem; }
-  .who { margin: 1.75rem 0 0; }
 
   .types { list-style: none; margin: 2rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.5rem; }
-  .types li { border-top: 6px solid var(--green); padding-top: 1.1rem; }
+  .types li { border-top: 6px solid var(--color-primary); padding-top: 1.1rem; }
   .types h3 { font-size: var(--t-lg); }
-  .types h3 a { color: var(--ink); text-decoration: none; }
-  .types h3 a:hover { color: var(--green); text-decoration: underline; }
-  .types p { color: var(--ink-soft); margin: 0; }
+  .types h3 a { color: var(--color-text); text-decoration: none; }
+  .types h3 a:hover { color: var(--color-primary); text-decoration: underline; }
+  .types p { color: var(--color-muted); margin: 0; }
   .compare { margin: 2.5rem 0 0; }
   .compare a { font-family: var(--sans); font-weight: 700; margin-left: 0.25rem; }
 
   .skyline :global(.art) { border-radius: 0; height: clamp(180px, 22vw, 320px); width: 100%; }
 
   .guides { display: grid; grid-template-columns: minmax(0, 18rem) minmax(0, 1fr); gap: 3rem; }
-  .guides-head p { color: var(--ink-soft); }
+  .guides-head p { color: var(--color-muted); }
   .guides-head a { font-family: var(--sans); font-weight: 700; }
 
   @media (max-width: 62rem) {

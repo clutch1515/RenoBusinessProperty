@@ -1,0 +1,96 @@
+---
+// Cap rate / value calculator. Enter any two of NOI, cap rate, and value; it solves the third.
+// Plain JavaScript, no framework. Defaults match the hypothetical example in the exit cap article.
+interface Props { id?: string }
+const { id = 'cap-calc' } = Astro.props;
+---
+<section class="tool" id={id} aria-labelledby={`${id}-h`} data-cap-calc>
+  <h3 id={`${id}-h`} class="tool-h">Cap rate and value calculator</h3>
+  <p class="tool-intro">Choose what to solve for, then enter the other two numbers.</p>
+
+  <fieldset class="solve">
+    <legend>Solve for</legend>
+    <label><input type="radio" name={`${id}-solve`} value="value" checked /> Value</label>
+    <label><input type="radio" name={`${id}-solve`} value="cap" /> Cap rate</label>
+    <label><input type="radio" name={`${id}-solve`} value="noi" /> NOI</label>
+  </fieldset>
+
+  <div class="fields">
+    <label class="field" data-field="noi">
+      <span>Annual NOI</span>
+      <span class="input"><span class="unit">$</span><input type="text" inputmode="decimal" value="150,000" autocomplete="off" /></span>
+    </label>
+    <label class="field" data-field="cap">
+      <span>Cap rate</span>
+      <span class="input"><input type="text" inputmode="decimal" value="6.5" autocomplete="off" /><span class="unit">%</span></span>
+    </label>
+    <label class="field" data-field="value">
+      <span>Value or price</span>
+      <span class="input"><span class="unit">$</span><input type="text" inputmode="decimal" value="" autocomplete="off" /></span>
+    </label>
+  </div>
+
+  <p class="result" aria-live="polite" data-result>Turn on JavaScript to use the calculator. Value = NOI ÷ cap rate.</p>
+  <p class="tool-note">Hypothetical figures for illustration. A cap rate only means something next to genuinely comparable properties, and this is not a valuation or an appraisal.</p>
+</section>
+
+<script>
+  const money = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 });
+  const num = (s: string) => { const n = parseFloat(s.replace(/[$,%\s]/g, '')); return Number.isFinite(n) ? n : NaN; };
+  const group = (n: number) => Math.round(n).toLocaleString('en-US');
+
+  document.querySelectorAll<HTMLElement>('[data-cap-calc]').forEach((root) => {
+    const input = (f: string) => root.querySelector<HTMLInputElement>(`[data-field="${f}"] input`)!;
+    const result = root.querySelector<HTMLElement>('[data-result]')!;
+    const solveFor = () => root.querySelector<HTMLInputElement>('.solve input:checked')!.value;
+
+    function update() {
+      const target = solveFor();
+      for (const f of ['noi', 'cap', 'value']) {
+        const el = input(f);
+        const solved = f === target;
+        el.readOnly = solved;
+        el.closest('.field')!.classList.toggle('is-solved', solved);
+        el.setAttribute('aria-readonly', String(solved));
+      }
+      const noi = num(input('noi').value), cap = num(input('cap').value), value = num(input('value').value);
+      let msg = 'Enter the two numbers above.';
+      if (target === 'value' && noi > 0 && cap > 0) {
+        const v = noi / (cap / 100); input('value').value = group(v);
+        msg = `${money.format(noi)} NOI at a ${cap}% cap rate indicates a value of about ${money.format(v)}.`;
+      } else if (target === 'cap' && noi > 0 && value > 0) {
+        const c = (noi / value) * 100; input('cap').value = c.toFixed(2);
+        msg = `${money.format(noi)} NOI on a ${money.format(value)} price is a ${c.toFixed(2)}% cap rate.`;
+      } else if (target === 'noi' && cap > 0 && value > 0) {
+        const n = value * (cap / 100); input('noi').value = group(n);
+        msg = `A ${money.format(value)} price at a ${cap}% cap rate implies about ${money.format(n)} of annual NOI.`;
+      } else {
+        input(target).value = '';
+      }
+      result.textContent = msg;
+    }
+    root.addEventListener('input', (e) => { if ((e.target as HTMLInputElement).type !== 'radio') update(); });
+    root.addEventListener('change', update);
+    update();
+  });
+</script>
+
+<style>
+  .tool { margin: 2rem 0; padding: 1.5rem 1.5rem 1.25rem; background: var(--color-surface); border: 1px solid var(--color-rule); border-top: 5px solid var(--color-primary); border-radius: 0 0 var(--radius) var(--radius); font-family: var(--sans); max-width: 44rem; }
+  .tool-h { font-size: var(--t-md); margin: 0 0 0.25rem; }
+  .tool-intro, .tool-note { font-size: 0.95rem; color: var(--color-muted); margin: 0 0 1rem; }
+  .tool-note { margin: 0.75rem 0 0; font-size: 0.85rem; }
+  .solve { border: 0; padding: 0; margin: 0 0 1rem; display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; align-items: center; }
+  .solve legend { float: left; font-weight: 700; margin-right: 0.75rem; font-size: 0.95rem; }
+  .solve label { display: inline-flex; align-items: center; gap: 0.35rem; font-size: 1rem; cursor: pointer; }
+  .solve input { accent-color: var(--color-primary); width: 1.1rem; height: 1.1rem; }
+  .fields { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+  .field { display: flex; flex-direction: column; justify-content: flex-end; gap: 0.35rem; font-size: 0.9rem; font-weight: 700; color: var(--color-text); }
+  .input { display: flex; align-items: center; background: #fff; border: 2px solid #8794a3; border-radius: var(--radius); padding: 0 0.6rem; }
+  .input:focus-within { border-color: var(--color-primary); outline: 3px solid var(--color-primary-tint); }
+  .input input { border: 0; outline: 0; width: 100%; min-width: 0; padding: 0.65rem 0.2rem 0.55rem; font: inherit; font-size: 1.1rem; font-weight: 700; color: var(--color-text); background: transparent; }
+  .unit { color: var(--color-muted); font-weight: 700; }
+  .is-solved .input { background: var(--color-primary-tint); border-color: var(--color-primary); }
+  .result { margin: 1.1rem 0 0; padding: 0.85rem 1rem; background: var(--color-navy); color: #fff; border-radius: var(--radius); font-size: 1rem; font-weight: 600; line-height: 1.45; }
+  @media (max-width: 40rem) { .fields { grid-template-columns: 1fr; } }
+</style>

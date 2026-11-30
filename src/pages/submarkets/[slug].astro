@@ -1,0 +1,134 @@
+---
+import Base from '../../layouts/Base.astro';
+import SubmarketMap from '../../components/SubmarketMap.astro';
+import Checks from '../../components/Checks.astro';
+import ArticleList from '../../components/ArticleList.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import FinePrint from '../../components/FinePrint.astro';
+import { submarkets, type Submarket } from '../../data/submarkets';
+import { articlesById } from '../../lib/articles';
+import { site } from '../../data/site';
+
+export function getStaticPaths() {
+  return submarkets.map((s) => ({ params: { slug: s.slug }, props: { s } }));
+}
+const { s } = Astro.props as { s: Submarket };
+const guides = await articlesById(s.guides);
+const others = submarkets.filter((o) => o.slug !== s.slug);
+---
+<Base title={s.seoTitle} ogTitle={s.cardTitle} description={s.description} crumb={s.name}>
+  <section class="hero">
+    <div class="wrap grid">
+      <div>
+        <p class="eyebrow">Reno–Sparks submarket</p>
+        <h1>{s.h1}</h1>
+        <p class="lede">{s.lede}</p>
+        <div class="actions">
+          <a class="btn" href={site.phoneHref}>Ask Peter about {s.short}</a>
+          <a class="btn btn--quiet" href="#what-to-check">What to check here</a>
+        </div>
+      </div>
+      <div class="map-wrap">
+        <SubmarketMap active={s.zone} compact />
+      </div>
+    </div>
+  </section>
+
+  <section class="band band--granite">
+    <div class="wrap overview">
+      <div class="prose">
+        {s.intro.map((p) => <p>{p}</p>)}
+      </div>
+      <div>
+        <h2>What you’ll find here</h2>
+        <ul class="types">
+          {s.types.map((t) => (
+            <li>
+              <h3>{t.href ? <a href={t.href}>{t.name}</a> : t.name}</h3>
+              <p>{t.text}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap two">
+      <div>
+        <h2>Getting there</h2>
+        <ul class="plain">{s.access.map((a) => <li>{a}</li>)}</ul>
+      </div>
+      <div>
+        <h2>Zoning and permits</h2>
+        {s.jurisdiction.map((j) => <p>{j}</p>)}
+      </div>
+    </div>
+  </section>
+
+  <section id="what-to-check" class="band band--granite">
+    <div class="wrap">
+      <h2>What to check before you lease or buy here</h2>
+      <Checks items={s.checks} />
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap split">
+      <div>
+        <h2>Related guides</h2>
+        <p class="muted">Background reading for decisions in {s.short}.</p>
+      </div>
+      <ArticleList articles={guides} />
+    </div>
+  </section>
+
+  <nav class="band band--alt others" aria-label="Other submarkets">
+    <div class="wrap">
+      <h2>Other submarkets</h2>
+      <ul>
+        {others.map((o) => (
+          <li><a href={`/submarkets/${o.slug}/`}><strong>{o.name}</strong><span>{o.mapNote}</span></a></li>
+        ))}
+      </ul>
+    </div>
+  </nav>
+
+  <CtaBand
+    title={`Looking at space in ${s.short}?`}
+    text="Send the address or the area, how you plan to use the space, your approximate size, and your timing. Peter can tell you what to verify first and what similar space is going for now."
+    subject={`${s.name} question`}
+  />
+  <FinePrint disclaimer="Submarket descriptions are general and educational. Boundaries are approximate. Confirm zoning, permitted use, utilities, and approvals for the specific property with the jurisdiction and qualified advisers. Brokerage services are provided through Dickson Commercial Group." />
+</Base>
+
+<style>
+  .hero { padding-block: clamp(2.5rem, 6vw, 4.5rem); }
+  .grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: clamp(2rem, 5vw, 4.5rem); align-items: center; }
+  h1 { max-width: 16ch; }
+  .lede { max-width: 34rem; }
+  .map-wrap { max-width: 34rem; }
+  .overview { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(2rem, 5vw, 4.5rem); }
+  .types { list-style: none; margin: 1.25rem 0 0; padding: 0; }
+  .types li { border-top: 1px solid var(--color-rule); padding: 1rem 0 0.5rem; }
+  .types h3 { margin-bottom: 0.3em; }
+  .types p { margin: 0; color: var(--color-muted); font-size: 1rem; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 5vw, 4.5rem); }
+  .two h2 { font-size: var(--t-lg); }
+  .plain { padding-left: 1.2em; margin: 0; }
+  .plain li { margin-bottom: 0.6em; }
+  .plain li::marker { color: var(--color-primary); }
+  .split { display: grid; grid-template-columns: minmax(0, 18rem) minmax(0, 1fr); gap: 3rem; }
+  .muted { color: var(--color-muted); }
+  .others h2 { font-size: var(--t-lg); }
+  .others ul { list-style: none; margin: 1.25rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+  .others a { display: block; height: 100%; background: var(--color-paper); border-top: 4px solid var(--color-primary); padding: 1rem 1.1rem; text-decoration: none; color: var(--color-text); border-radius: 0 0 var(--radius) var(--radius); }
+  .others a:hover strong { color: var(--color-primary); text-decoration: underline; }
+  .others strong { display: block; font-family: var(--sans); margin-bottom: 0.3rem; }
+  .others span { font-size: 0.95rem; color: var(--color-muted); }
+  @media (max-width: 62rem) {
+    .grid, .overview, .two, .split { grid-template-columns: 1fr; }
+    .split { gap: 1rem; }
+    .others ul { grid-template-columns: 1fr; }
+  }
+</style>

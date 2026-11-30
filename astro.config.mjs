@@ -1,5 +1,6 @@
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
+import mdx from '@astrojs/mdx';
 
 // Static build for Cloudflare Pages.
 // trailingSlash + directory format keep every URL identical to the WordPress site
@@ -8,5 +9,5 @@ export default defineConfig({
   site: 'https://renobusinessproperty.com',
   trailingSlash: 'always',
   build: { format: 'directory' },
-  integrations: [sitemap()],
+  integrations: [sitemap(), mdx()],
 });

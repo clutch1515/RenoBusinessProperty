@@ -16,7 +16,7 @@ const img = key ? (await files[key]()).default : null;
     src={img}
     alt={alt}
     formats={['avif', 'webp']}
-    widths={[480, 800, 1200, 1600].filter((w) => w <= img.width)}
+    widths={[...[480, 800, 1200].filter((w) => w < img.width), img.width]}
     sizes={sizes}
     class={cls}
     loading={eager ? 'eager' : 'lazy'}
@@ -26,5 +26,5 @@ const img = key ? (await files[key]()).default : null;
   <div class:list={['img-missing', cls]} role="img" aria-label={alt}><span>{name}</span></div>
 )}
 <style>
-  .img-missing { aspect-ratio: 4 / 3; background: var(--granite); display: grid; place-items: center; color: var(--ink-soft); font-family: var(--sans); font-size: 0.8rem; border-radius: var(--radius); }
+  .img-missing { aspect-ratio: 4 / 3; background: var(--color-surface); display: grid; place-items: center; color: var(--color-muted); font-family: var(--sans); font-size: 0.8rem; border-radius: var(--radius); }
 </style>

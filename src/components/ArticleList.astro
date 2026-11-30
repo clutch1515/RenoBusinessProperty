@@ -18,12 +18,12 @@ const fmt = new Intl.DateTimeFormat('en-US', { month: 'long', year: 'numeric', t
 </ul>
 
 <style>
-  .articles { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--rule); }
-  li { padding: 1.4rem 0 1.2rem; border-bottom: 1px solid var(--rule); display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 0.25rem 2.5rem; }
+  .articles { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--color-rule); }
+  li { padding: 1.4rem 0 1.2rem; border-bottom: 1px solid var(--color-rule); display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 0.25rem 2.5rem; }
   .a-title { font-size: var(--t-md); margin: 0; grid-row: span 2; }
-  .a-title a { color: var(--ink); text-decoration: none; }
-  .a-title a:hover { color: var(--green); text-decoration: underline; }
-  .a-desc { margin: 0; font-size: 1rem; line-height: 1.55; color: var(--ink-soft); }
+  .a-title a { color: var(--color-text); text-decoration: none; }
+  .a-title a:hover { color: var(--color-primary); text-decoration: underline; }
+  .a-desc { margin: 0; font-size: 1rem; line-height: 1.55; color: var(--color-muted); }
   .meta { margin: 0.35rem 0 0; }
   @media (max-width: 48rem) {
     li { grid-template-columns: 1fr; }

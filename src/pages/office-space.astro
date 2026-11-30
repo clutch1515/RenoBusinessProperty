@@ -8,7 +8,12 @@ import { site } from '../data/site';
   title="An office should fit how your team works."
   lede="Looking to lease or buy office space in Reno or Sparks? Share your preferred area, team size, budget, and timing so we can narrow the search. Use the guide below to compare parking, layout, and the full cost of each option."
   primary={{ label: 'Share your office space requirements', href: `mailto:${site.email}?subject=${encodeURIComponent('Office space requirement')}` }}
-    art="office"
+  image="rbp-office.jpg"
+  alt="Illustrative image: a two-story contemporary office building with dark metal panels, wide windows, and a landscaped entry walk."
+  caption="Illustrative image, not a specific property."
+  typeName="Office space"
+  guides={["compare-commercial-spaces-beyond-asking-rent", "what-does-nnn-mean-commercial-lease", "commercial-real-estate-letter-of-intent-explained", "lease-vs-buy-commercial-space-owner-users"]}
+  areas={["meadows", "downtown"]}
   checks={[
     { h: 'Location & access', text: 'Commute patterns, client access, nearby services, and how easily employees and visitors arrive from the freeways and arterials.' },
     { h: 'Parking & arrival', text: 'Parking ratios, reserved and visitor spaces, and how the lot performs at peak hours, especially for client-facing and medical users.' },
@@ -54,9 +59,9 @@ import { site } from '../data/site';
 <style>
   .table-wrap { overflow-x: auto; margin: 2rem 0; }
   .compare { border-collapse: collapse; min-width: 34rem; width: 100%; max-width: 52rem; font-size: 1rem; }
-  .compare th, .compare td { text-align: left; padding: 0.8rem 1rem 0.7rem 0; border-bottom: 1px solid var(--rule); vertical-align: top; }
-  .compare thead th { font-family: var(--sans); font-size: var(--t-md); border-bottom: 2px solid var(--ink); }
-  .compare tbody th { font-family: var(--sans); font-weight: 600; color: var(--ink-soft); width: 28%; }
-  .compare .total td, .compare .total th { font-family: var(--sans); font-weight: 800; color: var(--ink); background: var(--green-tint); }
+  .compare th, .compare td { text-align: left; padding: 0.8rem 1rem 0.7rem 0; border-bottom: 1px solid var(--color-rule); vertical-align: top; }
+  .compare thead th { font-family: var(--sans); font-size: var(--t-md); border-bottom: 2px solid var(--color-text); }
+  .compare tbody th { font-family: var(--sans); font-weight: 600; color: var(--color-muted); width: 28%; }
+  .compare .total td, .compare .total th { font-family: var(--sans); font-weight: 800; color: var(--color-text); background: var(--color-primary-tint); }
   .compare .total th { padding-left: 0.75rem; }
 </style>
