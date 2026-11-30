@@ -7,6 +7,7 @@ import Newsletter from '../components/Newsletter.astro';
 import CtaBand from '../components/CtaBand.astro';
 import Art from '../components/Art.astro';
 import Testimonials from '../components/Testimonials.astro';
+import RecentWork from '../components/RecentWork.astro';
 import { site } from '../data/site';
 import { articlesById } from '../lib/articles';
 
@@ -94,6 +95,8 @@ const types = [
       </p>
     </div>
   </section>
+
+  <RecentWork limit={4} more band="alt" intro="Recent leases, purchases, and sales across Reno, Sparks, and the Carson Valley." />
 
   <div class="skyline">
     <Art name="panorama" />

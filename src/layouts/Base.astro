@@ -60,8 +60,16 @@ const graph: Record<string, unknown>[] = [
     '@id': `${B}/#peter`,
     name: 'Peter Larsen',
     honorificSuffix: 'CCIM',
-    jobTitle: 'Commercial Real Estate Associate',
-    description: 'Licensed Nevada commercial real estate agent and CCIM with Dickson Commercial Group in Reno, Nevada.',
+    jobTitle: 'Commercial Real Estate Advisor',
+    description: 'Commercial real estate advisor and CCIM with Dickson Commercial Group in Reno, Nevada, representing tenants, buyers, sellers, and owners of office, retail, industrial, and land. Licensed in Nevada (S.195204).',
+    alumniOf: [
+      { '@type': 'CollegeOrUniversity', name: 'University of Nevada, Reno' },
+      { '@type': 'CollegeOrUniversity', name: 'Longwood University' },
+    ],
+    memberOf: [
+      { '@type': 'Organization', name: 'CCIM Institute', url: 'https://www.ccim.com' },
+      { '@type': 'Organization', name: 'Northern Nevada CCIM Chapter' },
+    ],
     url: `${B}/about-contact/`,
     image: photoUrl,
     telephone: '+1-775-762-5179',
@@ -71,6 +79,7 @@ const graph: Record<string, unknown>[] = [
     hasCredential: [
       { '@type': 'EducationalOccupationalCredential', name: 'Certified Commercial Investment Member (CCIM)', credentialCategory: 'Professional designation', recognizedBy: { '@type': 'Organization', name: 'CCIM Institute' } },
       { '@type': 'EducationalOccupationalCredential', name: 'Nevada real estate license S.195204', credentialCategory: 'license', recognizedBy: { '@type': 'GovernmentOrganization', name: 'Nevada Real Estate Division' } },
+      { '@type': 'EducationalOccupationalCredential', name: 'MBA, Real Estate emphasis', credentialCategory: 'degree', recognizedBy: { '@type': 'CollegeOrUniversity', name: 'Longwood University' } },
     ],
     knowsAbout: ['Commercial real estate', 'Cap rates', 'Commercial leasing', 'Tenant representation', 'Investment property valuation', 'Reno and Sparks commercial submarkets'],
   },

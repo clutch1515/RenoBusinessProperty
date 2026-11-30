@@ -3,17 +3,18 @@ import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import FinePrint from '../components/FinePrint.astro';
 import Testimonials from '../components/Testimonials.astro';
+import RecentWork from '../components/RecentWork.astro';
 import { site } from '../data/site';
 const mail = `mailto:${site.email}?subject=${encodeURIComponent('Reno Business Property inquiry')}`;
 ---
 <Base
   title="Peter Larsen, CCIM | Reno Commercial Real Estate"
   ogTitle="Peter Larsen, CCIM"
-  description="Peter Larsen, CCIM, is an associate with Dickson Commercial Group working with commercial property owners, tenants, and buyers in Reno and Northern Nevada."
+  description="Peter Larsen, CCIM, is a commercial real estate advisor with Dickson Commercial Group serving owners, tenants, and buyers in Reno and Sparks."
 >
   <PageHero
     title="Peter Larsen, CCIM"
-    lede="Commercial real estate associate with Dickson Commercial Group, working with property owners, tenants, and investors across Reno, Sparks, and the I-80 corridor. Bring the property, the lease, or the question."
+    lede="Commercial real estate advisor with Dickson Commercial Group, working with property owners, tenants, and investors across Reno, Sparks, and the I-80 corridor. Bring the property, the lease, or the question."
     actions={[
       { label: `Call ${site.phone}`, href: site.phoneHref },
       { label: 'Email Peter', href: mail, quiet: true },
@@ -28,10 +29,19 @@ const mail = `mailto:${site.email}?subject=${encodeURIComponent('Reno Business P
     <div class="wrap about">
       <div class="bio">
         <h2>Background</h2>
-        <p class="meta creds">{site.title}, {site.brokerage}<br />Nevada Real Estate License S.195204</p>
-        <p>Peter’s interest in commercial real estate began in 2014 while purchasing a personal investment. Since then, he has continued to build his experience while working with commercial property owners, tenants, and buyers across Northern Nevada.</p>
-        <p>The purpose of this site is straightforward: help people understand commercial property decisions before they are asked to make them.</p>
-        <p><a class="strong" href="https://dicksoncg.com/team-members/peter-larsen/">View Peter’s DCG profile</a></p>
+        <p class="meta creds">{site.title}, {site.brokerage}<br />Nevada real estate license S.195204</p>
+        <p>I got into commercial real estate the way a lot of owners do: by buying a property of my own. That was 2014, and it changed how I look at buildings.</p>
+        <p>Most of my career has been in Northern Nevada public service, and I’m still a member of the local fire department. That shows up when I walk a building. I notice the electrical service, the access, the sprinklers, and the life-safety items that can turn a good-looking space into an expensive one. Along the way I also worked in medical device sales, project management, and capital raising for growth companies at Manhattan Street Capital.</p>
+        <p>Today I represent business owners, property owners, and investors on leases, purchases, and sales across Reno, Sparks, and the I-80 corridor. I think most commercial real estate decisions come down to a few numbers and a few questions that are easy to skip. My job is to make sure we look at both before you sign.</p>
+        <h3 class="cred-head">Credentials</h3>
+        <ul class="creds-list">
+          <li>CCIM (Certified Commercial Investment Member)</li>
+          <li>Board of Directors, Northern Nevada CCIM Chapter (2026)</li>
+          <li>MBA, Real Estate emphasis, Longwood University (2025)</li>
+          <li>B.S., University of Nevada, Reno</li>
+          <li>Nevada real estate license S.195204, with Dickson Commercial Group</li>
+        </ul>
+        <p><a class="strong" href="https://dicksoncg.com/team-members/peter-larsen/">View my DCG profile</a></p>
       </div>
 
       <div id="inquiry" class="direct">
@@ -49,7 +59,9 @@ const mail = `mailto:${site.email}?subject=${encodeURIComponent('Reno Business P
     </div>
   </section>
 
-  <section class="band">
+  <RecentWork id="recent-work" title="Transactions" intro="Leases, purchases, and sales I’ve worked on, as announced by Dickson Commercial Group." band="plain" />
+
+  <section class="band band--granite">
     <div class="wrap measure">
       <h2>About Dickson Commercial Group</h2>
       <p>Dickson Commercial Group is a full-service commercial real estate firm serving Northern Nevada. Learn more about the brokerage, its services, and its professionals at <a href={site.brokerageUrl}>DicksonCG.com</a>.</p>
@@ -69,6 +81,10 @@ const mail = `mailto:${site.email}?subject=${encodeURIComponent('Reno Business P
   .about { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: clamp(2rem, 5vw, 4.5rem); align-items: start; }
   .bio p { max-width: var(--measure); }
   .creds { margin-bottom: 1.5rem; }
+  .cred-head { font-size: var(--t-md); margin: 1.75rem 0 0.5rem; }
+  .creds-list { margin: 0 0 1.5rem; padding-left: 1.2em; font-family: var(--sans); font-size: 1rem; }
+  .creds-list li { margin-bottom: 0.35rem; }
+  .creds-list li::marker { color: var(--color-primary); }
   .strong { font-family: var(--sans); font-weight: 700; }
   .direct { background: var(--color-paper); border-top: 6px solid var(--color-primary); padding: 1.75rem; scroll-margin-top: 2rem; }
   .direct h2 { font-size: var(--t-lg); }

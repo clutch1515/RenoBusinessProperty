@@ -1,0 +1,79 @@
+---
+// Peter's closed transactions from src/data/deals.ts. Renders nothing when the
+// filtered list is empty, so it can sit on any page safely.
+import { findDeals, deals as all, type DealType, type Zone, type Role } from '../data/deals';
+import { site } from '../data/site';
+
+interface Props {
+  title?: string;
+  intro?: string;
+  types?: DealType[];
+  zone?: Zone;
+  roles?: Role[];
+  limit?: number;
+  id?: string;
+  /** Show a link to the full list on the About page */
+  more?: boolean;
+  band?: 'plain' | 'granite' | 'alt';
+}
+const { title = 'Recent work', intro, types, zone, roles, limit, id, more = false, band = 'plain' } = Astro.props;
+const list = findDeals({ types, zone, roles, limit });
+const total = all.filter((d) => d.public).length;
+
+const month = new Intl.DateTimeFormat('en-US', { month: 'short', year: 'numeric', timeZone: 'UTC' });
+const when = (d: string) => month.format(new Date(`${d}-15T00:00:00Z`));
+const typeLabel: Record<DealType, string> = { office: 'Office', retail: 'Retail', industrial: 'Industrial', land: 'Land' };
+const kindLabel = { lease: 'Lease', purchase: 'Purchase', sale: 'Sale' } as const;
+const roleText = { tenant: 'Represented the tenant', buyer: 'Represented the buyer', seller: 'Represented the seller', landlord: 'Represented the landlord' } as const;
+const priceText = { purchase: 'Purchase price', sale: 'Sale price', lease: '' } as const;
+const joinNames = (n: string[]) => n.length < 2 ? n[0] : `${n.slice(0, -1).join(', ')} and ${n.at(-1)}`;
+---
+{list.length > 0 && (
+  <section class:list={['band', 'recent', { 'band--granite': band === 'granite', 'band--alt': band === 'alt' }]} id={id}>
+    <div class="wrap">
+      <div class="head">
+        <div>
+          <h2>{title}</h2>
+          {intro && <p class="intro">{intro}</p>}
+        </div>
+        {more && total > list.length && <a class="all" href="/about-contact/#recent-work">See all {total} transactions</a>}
+      </div>
+      <ul class="deals">
+        {list.map((d) => (
+          <li>
+            <p class="tags"><span>{typeLabel[d.type]}</span><span>{kindLabel[d.kind]}</span><span>{when(d.date)}</span></p>
+            <h3>{d.client.startsWith('Undisclosed') ? d.use.charAt(0).toUpperCase() + d.use.slice(1) : d.client}</h3>
+            {d.client.startsWith('Undisclosed') && <p class="undisclosed">Client not disclosed</p>}
+            <p class="what">{d.size} {d.use}<br /><span class="where">{d.place}</span></p>
+            <p class="role">{roleText[d.role]}{d.with && <> with {joinNames(d.with)}</>}</p>
+            {d.price && <p class="price">{priceText[d.kind]} <strong>{d.price}</strong></p>}
+            <a class="src" href={d.source} rel="noopener">DCG announcement<span class="visually-hidden">: {d.client}</span></a>
+          </li>
+        ))}
+      </ul>
+      <p class="note">Transactions completed through <a href={site.brokerageUrl}>Dickson Commercial Group</a>. Co-agents are named on each deal. Client names and prices are as published by DCG.</p>
+    </div>
+  </section>
+)}
+
+<style>
+  .head { display: flex; justify-content: space-between; align-items: flex-end; gap: 1rem 2rem; flex-wrap: wrap; }
+  .head h2 { margin-bottom: 0.3em; }
+  .intro { color: var(--color-muted); max-width: var(--measure); margin: 0; }
+  .all { font-family: var(--sans); font-weight: 700; }
+  .deals { list-style: none; margin: 2rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(16.5rem, 1fr)); gap: 1.25rem; }
+  li { display: flex; flex-direction: column; background: var(--color-paper); border: 1px solid var(--color-rule); border-top: 5px solid var(--color-primary); border-radius: 0 0 var(--radius) var(--radius); padding: 1.1rem 1.2rem 1rem; font-family: var(--sans); }
+  .recent:not(.band--granite):not(.band--alt) li { background: var(--color-surface); }
+  .tags { display: flex; flex-wrap: wrap; gap: 0.35rem; margin: 0 0 0.6rem; }
+  .tags span { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--color-primary-dark); background: var(--color-primary-tint); padding: 0.2rem 0.45rem 0.1rem; border-radius: 3px; }
+  .tags span:last-child { background: none; color: var(--color-muted); padding-left: 0.1rem; }
+  h3 { font-size: var(--t-md); margin: 0 0 0.35rem; }
+  .undisclosed { margin: -0.2rem 0 0.4rem; font-size: 0.8rem; color: var(--color-muted); }
+  .what { margin: 0 0 0.6rem; font-size: 0.95rem; line-height: 1.45; color: var(--color-text); }
+  .where { color: var(--color-muted); }
+  .role { margin: 0 0 0.35rem; font-size: 0.9rem; color: var(--color-muted); }
+  .price { margin: 0 0 0.35rem; font-size: 0.9rem; color: var(--color-muted); }
+  .price strong { color: var(--color-text); }
+  .src { margin-top: auto; padding-top: 0.5rem; font-size: 0.85rem; font-weight: 700; }
+  .note { margin: 1.5rem 0 0; font-family: var(--sans); font-size: var(--t-sm); color: var(--color-muted); max-width: 48rem; }
+</style>

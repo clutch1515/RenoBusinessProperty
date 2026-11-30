@@ -7,7 +7,8 @@ import Pair from '../components/Pair.astro';
 import CtaBand from '../components/CtaBand.astro';
 import FinePrint from '../components/FinePrint.astro';
 import ArticleList from '../components/ArticleList.astro';
-import Testimonials from '../components/Testimonials.astro';
+import RecentWork from '../components/RecentWork.astro';
+import type { DealType } from '../data/deals';
 import { site } from '../data/site';
 import { submarketByZone } from '../data/submarkets';
 import { articlesById } from '../lib/articles';
@@ -21,6 +22,8 @@ interface Props {
   /** Submarkets where this property type is common */
   areas: ('downtown' | 'meadows' | 'sparks' | 'tric')[];
   typeName: string;
+  /** Which closed deals to show as Recent work */
+  dealTypes: DealType[];
   checks: { h: string; text: string }[];
   business: string; owner: string;
   checklist: { label: string; href: string };
@@ -79,7 +82,7 @@ const areas = p.areas.map(submarketByZone);
     </div>
   </section>
 
-  <Testimonials />
+  <RecentWork types={p.dealTypes} limit={3} more band="alt" title={`Recent ${p.typeName.toLowerCase()} work`} />
 
   <section class="band band--granite checklist">
     <div class="wrap row">

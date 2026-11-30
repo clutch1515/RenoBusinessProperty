@@ -7,6 +7,7 @@ import CtaBand from '../components/CtaBand.astro';
 import FinePrint from '../components/FinePrint.astro';
 import Faq from '../components/Faq.astro';
 import Testimonials from '../components/Testimonials.astro';
+import RecentWork from '../components/RecentWork.astro';
 import { tenantFaqs } from '../data/faqs';
 ---
 <Base
@@ -68,7 +69,9 @@ import { tenantFaqs } from '../data/faqs';
     </div>
   </section>
 
-  <Testimonials />
+  <RecentWork roles={['tenant', 'buyer']} limit={4} more title="Recent work for tenants and buyers" band="alt" />
+
+  <Testimonials audience={['tenants', 'buyers']} />
 
   <CtaBand
     id="space-requirements"

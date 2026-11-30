@@ -8,6 +8,7 @@ import CtaBand from '../components/CtaBand.astro';
 import FinePrint from '../components/FinePrint.astro';
 import Faq from '../components/Faq.astro';
 import Testimonials from '../components/Testimonials.astro';
+import RecentWork from '../components/RecentWork.astro';
 import { ownerFaqs } from '../data/faqs';
 import { site } from '../data/site';
 import { articlesById } from '../lib/articles';
@@ -86,7 +87,9 @@ const guides = await articlesById([
     </div>
   </section>
 
-  <Testimonials />
+  <RecentWork roles={['seller', 'landlord']} more title="Recent sales for owners" />
+
+  <Testimonials audience={['owners', 'investors']} />
 
   <CtaBand
     title="What is the next decision for your property?"

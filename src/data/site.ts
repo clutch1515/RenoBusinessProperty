@@ -3,7 +3,7 @@ export const site = {
   name: 'Reno Business Property',
   url: 'https://renobusinessproperty.com',
   agent: 'Peter Larsen, CCIM',
-  title: 'Associate',
+  title: 'Commercial Real Estate Advisor',
   license: 'Nevada license S.195204',
   phone: '(775) 762-5179',
   phoneHref: 'tel:+17757625179',
