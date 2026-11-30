@@ -11,7 +11,7 @@ const inSection = (item: (typeof nav)[number]) =>
   <div class="wrap bar">
     <div class="brand-block">
       <a class="brand" href="/" aria-label={`${site.name} home`}>
-        <span class="brand-mark" aria-hidden="true"></span>
+        <svg class="brand-mark" aria-hidden="true" viewBox="0 0 32 32" width="32" height="32"><rect width="32" height="32" rx="5" fill="#082942"/><rect y="17" width="32" height="3" fill="#fff"/><rect x="12" width="3" height="32" fill="#fff"/><circle cx="13.5" cy="18.5" r="4" fill="#009bd2" stroke="#fff" stroke-width="1.75"/></svg>
         <span class="brand-name">Reno Business Property</span>
       </a>
       <p class="affil">
@@ -83,13 +83,8 @@ const inSection = (item: (typeof nav)[number]) =>
   .brand-block { display: flex; flex-direction: column; gap: 0.3rem; flex: none; }
   .brand { display: flex; align-items: center; gap: 0.65rem; text-decoration: none; color: var(--color-navy); }
   .brand:hover { color: var(--color-navy); text-decoration: none; }
-  .brand-mark {
-    width: 1.9rem; height: 1.9rem; border-radius: 3px; background: var(--color-navy); position: relative; flex: none;
-  }
   /* I-80 and US-395 crossing near downtown, echoing the homepage map */
-  .brand-mark::before, .brand-mark::after { content: ''; position: absolute; background: #fff; }
-  .brand-mark::before { left: 0; right: 0; top: 55%; height: 3px; }
-  .brand-mark::after { top: 0; bottom: 0; left: 42%; width: 3px; box-shadow: 4px 6px 0 -1px var(--color-accent); }
+  .brand-mark { width: 1.9rem; height: 1.9rem; flex: none; display: block; }
   .brand-name { font-family: var(--sans); font-weight: 800; font-size: 1.2rem; letter-spacing: -0.01em; line-height: 1; padding-top: 0.15em; white-space: nowrap; }
 
   .affil { display: flex; align-items: center; flex-wrap: nowrap; white-space: nowrap; gap: 0.2rem 0.6rem; margin: 0; padding-left: 2.55rem; font-family: var(--sans); font-size: 0.85rem; line-height: 1.2; color: var(--color-muted); }
