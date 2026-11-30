@@ -45,8 +45,8 @@ export const GET: APIRoute = async ({ props }) => {
       { type: 'img', props: { src: `data:image/png;base64,${logo}`, height: 60, style: { marginRight: 22 } } },
       h('div', { display: 'flex', flexDirection: 'column' },
         h('div', { display: 'flex', fontSize: 28, fontWeight: 800, color: '#ffffff' }, 'Peter Larsen, CCIM'),
-        h('div', { display: 'flex', fontSize: 22, fontWeight: 400, color: '#b9c7d4' }, 'Dickson Commercial Group'),
-        h('div', { display: 'flex', fontSize: 22, fontWeight: 400, color: '#b9c7d4' }, 'renobusinessproperty.com'),
+        h('div', { display: 'flex', fontSize: 22, fontWeight: 700, color: '#ffffff' }, 'Dickson Commercial Group'),
+        h('div', { display: 'flex', fontSize: 20, fontWeight: 400, color: '#b9c7d4' }, 'Nevada license S.195204 · renobusinessproperty.com'),
       ),
     ),
   );

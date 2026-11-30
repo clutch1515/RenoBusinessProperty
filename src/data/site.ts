@@ -1,6 +1,7 @@
 // Single source for contact and brokerage details used across the site.
 export const site = {
-  name: 'Reno Business Property',
+  name: 'Reno Business Property',   // site name, used as the tagline under Peter's name
+  brand: 'Peter Larsen, CCIM',       // leads the brand everywhere (prompt 3, option B)
   url: 'https://renobusinessproperty.com',
   agent: 'Peter Larsen, CCIM',
   title: 'Commercial Real Estate Advisor',

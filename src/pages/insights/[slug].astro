@@ -27,10 +27,8 @@ const d = entry.data;
 const fmt = new Intl.DateTimeFormat('en-US', { dateStyle: 'long', timeZone: 'UTC' });
 const topicLinks = topics.filter((t) => d.topics.includes(t.id));
 const related = [...new Map(d.topics.flatMap((t) => topicPages[t] ?? []).map((p) => [p.href, p])).values()];
-// Search titles: add the site name only when the result still fits in 60 characters.
-const SUFFIX = ' | Reno Business Property';
-const baseTitle = (d.seoTitle ?? d.title).replace(SUFFIX, '');
-const pageTitle = (baseTitle + SUFFIX).length <= 60 ? baseTitle + SUFFIX : baseTitle;
+// Base adds " | Peter Larsen, CCIM" when it fits.
+const pageTitle = d.seoTitle ?? d.title;
 const url = new URL(`/insights/${entry.id}/`, site.url).href;
 ---
 <Base

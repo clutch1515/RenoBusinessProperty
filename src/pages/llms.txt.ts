@@ -10,7 +10,7 @@ export const GET: APIRoute = async () => {
   const u = (p: string) => new URL(p, site.url).href;
   const articles = await allArticles();
   const lines = [
-    `# ${site.name}`,
+    `# ${site.brand} | ${site.name}`,
     '',
     `> Commercial real estate guidance for Reno and Sparks, Nevada, from ${site.agent}, ${site.title.toLowerCase()} with ${site.brokerage}. Covers property owners, tenants and business buyers, and investors, across retail, flex and warehouse, and office property.`,
     '',

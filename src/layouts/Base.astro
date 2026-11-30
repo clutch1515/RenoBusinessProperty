@@ -11,7 +11,7 @@ import overpassFont from '@fontsource-variable/overpass/files/overpass-latin-wgh
 import serifFont from '@fontsource-variable/source-serif-4/files/source-serif-4-latin-opsz-normal.woff2?url';
 
 interface Props {
-  title: string;        // full <title>, e.g. "Office Space | Reno Business Property"
+  title: string;        // page title without the brand suffix, e.g. "Office Space in Reno & Sparks"
   ogTitle?: string;     // shorter title for social shares
   description: string;
   image?: string;
@@ -25,6 +25,11 @@ interface Props {
 }
 const { title, ogTitle, description, image, type = 'website', published, noindex = false, trail = [], crumb } = Astro.props;
 const path = Astro.url.pathname;
+// One title rule for the whole site: add " | Peter Larsen, CCIM" when it fits in 60
+// characters and the title doesn't already name Peter. Old suffixes are stripped first.
+const SUFFIX = ` | ${site.brand}`;
+const baseTitle = title.replace(/ \| (Reno Business Property|Peter Larsen, CCIM)$/, '');
+const fullTitle = baseTitle.includes('Peter Larsen') || (baseTitle + SUFFIX).length > 60 ? baseTitle : baseTitle + SUFFIX;
 const canonical = new URL(path, site.url).href;
 const ogImage = new URL(image ?? `/og/${ogSlug(path)}.png`, site.url).href;
 const photo = await getImage({ src: headshot, width: 600, format: 'jpg' });
@@ -34,13 +39,14 @@ const B = site.url;
 const crumbs = path === '/' ? [] : [
   { name: 'Home', href: '/' },
   ...trail,
-  { name: crumb ?? pages[path]?.name ?? ogTitle ?? title, href: path },
+  { name: crumb ?? pages[path]?.name ?? ogTitle ?? baseTitle, href: path },
 ];
 const graph: Record<string, unknown>[] = [
   {
     '@type': 'RealEstateAgent',
     '@id': `${B}/#business`,
-    name: site.name,
+    name: site.brand,
+    alternateName: site.name,
     url: `${B}/`,
     telephone: '+1-775-762-5179',
     email: site.email,
@@ -92,7 +98,8 @@ const graph: Record<string, unknown>[] = [
   {
     '@type': 'WebSite',
     '@id': `${B}/#website`,
-    name: site.name,
+    name: site.brand,
+    alternateName: [site.name, 'renobusinessproperty.com'],
     url: `${B}/`,
     publisher: { '@id': `${B}/#business` },
   },
@@ -109,7 +116,7 @@ if (crumbs.length) {
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{title}</title>
+    <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
     {noindex && <meta name="robots" content="noindex" />}
@@ -119,9 +126,9 @@ if (crumbs.length) {
     <link rel="preload" href={serifFont} as="font" type="font/woff2" crossorigin />
     <meta name="theme-color" content="#082942" />
 
-    <meta property="og:site_name" content={site.name} />
+    <meta property="og:site_name" content={site.brand} />
     <meta property="og:type" content={type} />
-    <meta property="og:title" content={ogTitle ?? title} />
+    <meta property="og:title" content={ogTitle ?? baseTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={ogImage} />
@@ -129,7 +136,7 @@ if (crumbs.length) {
     <meta property="og:image:height" content="630" />
     <meta property="og:locale" content="en_US" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content={ogTitle ?? title} />
+    <meta name="twitter:title" content={ogTitle ?? baseTitle} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
     {published && <meta property="article:published_time" content={published.toISOString()} />}
