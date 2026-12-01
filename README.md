@@ -24,6 +24,18 @@ Static site built with [Astro](https://astro.build), hosted on Cloudflare Pages.
 Each article gets a social share image and an `llms.txt` entry automatically.
 Titles over 60 characters drop the " | Reno Business Property" suffix on their own.
 
+## Listings
+
+Peter's active listings live in `src/data/listings.ts` and show on `/listings/`,
+the matching property-type page, and the matching submarket page. Each card links to
+the full listing on DCG's LoopLink (looplink.dicksoncg.com).
+
+- **Add one:** copy an entry, then fill in the name, address, size, price, 2–3 highlights, the LoopLink URL, `status: 'active'`, and today's date in `verified`.
+- **Confirm one:** update `verified` to today's date. Do this at least every 30 days.
+- **Retire one:** set `status` to `'leased'` or `'sold'` (it hides right away), then add the deal to `src/data/deals.ts` if DCG announces it.
+- A listing is hidden automatically, with a build warning, if it isn't active/under contract or if `verified` is more than 30 days old.
+- Only Peter's own listings (DCG broker approval, Nov 2026). Credit co-listing agents in `with`.
+
 ## Updating a submarket note ("What I'm seeing")
 
 Each area page can show a short, dated note from Peter. Edit the `notes` block for

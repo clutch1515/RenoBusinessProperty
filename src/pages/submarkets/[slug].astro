@@ -7,6 +7,7 @@ import CtaBand from '../../components/CtaBand.astro';
 import FinePrint from '../../components/FinePrint.astro';
 import RecentWork from '../../components/RecentWork.astro';
 import SubmarketNote from '../../components/SubmarketNote.astro';
+import Listings from '../../components/Listings.astro';
 import { submarkets, type Submarket } from '../../data/submarkets';
 import { articlesById } from '../../lib/articles';
 import { site } from '../../data/site';
@@ -106,6 +107,8 @@ const pageSchema = {
       <ArticleList articles={guides} />
     </div>
   </section>
+
+  <Listings zone={s.zone} title={`Available now in ${s.short}`} />
 
   <RecentWork zone={s.zone} title={`Recent work in ${s.short}`} band="granite" />
 

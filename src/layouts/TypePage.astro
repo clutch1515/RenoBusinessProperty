@@ -8,6 +8,8 @@ import CtaBand from '../components/CtaBand.astro';
 import FinePrint from '../components/FinePrint.astro';
 import ArticleList from '../components/ArticleList.astro';
 import RecentWork from '../components/RecentWork.astro';
+import Listings from '../components/Listings.astro';
+import type { ListingType } from '../data/listings';
 import type { DealType } from '../data/deals';
 import { site } from '../data/site';
 import { submarketByZone } from '../data/submarkets';
@@ -31,6 +33,8 @@ interface Props {
 }
 const p = Astro.props;
 const guides = await articlesById(p.guides);
+// Flex listings belong on the industrial page.
+const listingTypes = [...p.dealTypes, ...(p.dealTypes.includes('industrial') ? ['flex'] : [])] as ListingType[];
 const areas = p.areas.map(submarketByZone);
 ---
 <Base title={p.seoTitle} ogTitle={p.title} description={p.description}>
@@ -81,6 +85,8 @@ const areas = p.areas.map(submarketByZone);
       </div>
     </div>
   </section>
+
+  <Listings types={listingTypes} title="Available now" band="granite" />
 
   <RecentWork types={p.dealTypes} limit={3} more band="alt" title={p.dealTypes.includes('retail') ? 'Recent retail work' : p.dealTypes.includes('office') ? 'Recent office work' : 'Recent industrial and land work'} />
 

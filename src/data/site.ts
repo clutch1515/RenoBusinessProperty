@@ -25,6 +25,7 @@ export const nav = [
     { label: 'Flex & warehouse space', href: '/flex-warehouse-space/' },
     { label: 'Office space', href: '/office-space/' },
   ] },
+  { label: 'Listings', href: '/listings/' },
   { label: 'Market insights', href: '/market-insights/' },
   { label: 'About & contact', href: '/about-contact/' },
 ];

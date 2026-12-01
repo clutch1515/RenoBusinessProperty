@@ -10,6 +10,7 @@ export const pages: Record<string, PageMeta> = {
   '/retail-storefronts/': { name: 'Retail & storefronts', card: 'A storefront has to work at street level.', image: 'rbp-retail-storefronts.jpg' },
   '/flex-warehouse-space/': { name: 'Flex & warehouse space', card: 'Flex and warehouse space in Reno & Sparks', image: 'rbp-flex-warehouse.jpg' },
   '/office-space/': { name: 'Office space', card: 'Office space in Reno & Sparks', image: 'rbp-office.jpg' },
+  '/listings/': { name: 'Listings', card: 'Current listings for lease and sale' },
   '/market-insights/': { name: 'Market insights', card: 'Reno commercial real estate guides & market notes', image: 'rbp-market-insights.jpg' },
   '/about-contact/': { name: 'About & contact', card: 'Peter Larsen, CCIM · Dickson Commercial Group', image: 'peter-larsen-headshot.jpg' },
   '/privacy-policy/': { name: 'Privacy policy', card: 'Privacy policy' },

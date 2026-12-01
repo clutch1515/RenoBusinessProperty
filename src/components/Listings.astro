@@ -1,0 +1,133 @@
+---
+// Peter's active listings as cards. Renders nothing when none match, so it can sit
+// on property-type and submarket pages safely. Full details live on DCG's LoopLink.
+import Art from './Art.astro';
+import { activeListings, expiresOn, type ListingType } from '../data/listings';
+import type { Zone } from '../data/deals';
+import { site } from '../data/site';
+
+interface Props {
+  title?: string;
+  intro?: string;
+  types?: ListingType[];
+  zone?: Zone;
+  /** Show the section heading and band wrapper (false on the /listings/ page itself) */
+  section?: boolean;
+  band?: 'plain' | 'granite' | 'alt';
+}
+const { title = 'My current listings', intro, types, zone, section = true, band = 'plain' } = Astro.props;
+const list = activeListings({ types, zone });
+const kindLabel = { lease: 'For lease', sale: 'For sale' } as const;
+const typeLabel: Record<ListingType, string> = { retail: 'Retail', office: 'Office', industrial: 'Industrial', flex: 'Flex', land: 'Land' };
+const flyer = (name: string, address: string) =>
+  `mailto:${site.email}?subject=${encodeURIComponent(`Flyer request: ${name}, ${address}`)}`;
+const joinNames = (n: string[]) => (n.length < 2 ? n[0] : `${n.slice(0, -1).join(', ')} and ${n.at(-1)}`);
+---
+{list.length > 0 && (
+  <Fragment>
+    {section ? (
+      <section class:list={['band', 'listings', { 'band--granite': band === 'granite', 'band--alt': band === 'alt' }]} data-listings>
+        <div class="wrap">
+          <div class="head">
+            <div>
+              <h2>{title}</h2>
+              {intro && <p class="intro">{intro}</p>}
+            </div>
+            <a class="all" href="/listings/">All my listings</a>
+          </div>
+          <ul class="cards">
+            {list.map((l) => (
+              <li id={l.id} data-expires={expiresOn(l)}>
+                <div class="art"><Art name={l.art} /></div>
+                <div class="body">
+                  <p class="tags"><span>{kindLabel[l.kind]}</span><span>{typeLabel[l.type]}</span></p>
+                  <h3>{l.name}</h3>
+                  <p class="addr">{l.address}, {l.city}, NV</p>
+                  <p class="facts"><strong>{l.size}</strong> · {l.price}</p>
+                  <ul class="hl">{l.highlights.map((h) => <li>{h}</li>)}</ul>
+                  {l.with && <p class="with">Co-listed with {joinNames(l.with)}</p>}
+                  <p class="dcg">Offered through Dickson Commercial Group</p>
+                  <div class="actions">
+                    <a class="btn" href={l.url} rel="noopener">View full listing<span class="visually-hidden">: {l.name}</span></a>
+                    <a class="btn btn--quiet" href={flyer(l.name, l.address)}>Request the flyer</a>
+                  </div>
+                </div>
+              </li>
+            ))}
+          </ul>
+          <p class="note">Information deemed reliable but not guaranteed and subject to change or withdrawal.</p>
+        </div>
+      </section>
+    ) : (
+      <ul class="cards" data-listings>
+        {list.map((l) => (
+          <li id={l.id} data-expires={expiresOn(l)}>
+            <div class="art"><Art name={l.art} /></div>
+            <div class="body">
+              <p class="tags"><span>{kindLabel[l.kind]}</span><span>{typeLabel[l.type]}</span></p>
+              <h2 class="h3">{l.name}</h2>
+              <p class="addr">{l.address}, {l.city}, NV</p>
+              <p class="facts"><strong>{l.size}</strong> · {l.price}</p>
+              <ul class="hl">{l.highlights.map((h) => <li>{h}</li>)}</ul>
+              {l.with && <p class="with">Co-listed with {joinNames(l.with)}</p>}
+              <p class="dcg">Offered through Dickson Commercial Group</p>
+              <div class="actions">
+                <a class="btn" href={l.url} rel="noopener">View full listing<span class="visually-hidden">: {l.name}</span></a>
+                <a class="btn btn--quiet" href={flyer(l.name, l.address)}>Request the flyer</a>
+              </div>
+            </div>
+          </li>
+        ))}
+      </ul>
+    )}
+  </Fragment>
+)}
+
+<script is:inline>
+  // Safety net for a static site: remove listings past their 30-day check even if the
+  // site hasn't been rebuilt since. Removes the whole block if none are left, and on
+  // /listings/ shows the "no listings" message instead.
+  (function () {
+    function sweep() {
+      var now = Date.now();
+      document.querySelectorAll('[data-expires]').forEach(function (el) {
+        if (now > Date.parse(el.getAttribute('data-expires') + 'T23:59:59Z')) el.remove();
+      });
+      document.querySelectorAll('[data-listings]').forEach(function (box) {
+        if (box.querySelector('[data-expires]')) return;
+        var section = box.closest('section[data-listings]');
+        (section || box).remove();
+        document.querySelectorAll('[data-listings-note]').forEach(function (n) { n.remove(); });
+        var empty = document.querySelector('[data-listings-empty]');
+        if (empty) empty.hidden = false;
+      });
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', sweep);
+    else sweep();
+  })();
+</script>
+
+<style>
+  .head { display: flex; justify-content: space-between; align-items: flex-end; gap: 1rem 2rem; flex-wrap: wrap; }
+  .head h2 { margin-bottom: 0.3em; }
+  .intro { color: var(--color-muted); max-width: var(--measure); margin: 0; }
+  .all { font-family: var(--sans); font-weight: 700; }
+  .cards { list-style: none; margin: 2rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 24rem), 1fr)); gap: 1.5rem; }
+  .cards > li { display: flex; flex-direction: column; background: var(--color-paper); border: 1px solid var(--color-rule); border-radius: var(--radius); overflow: hidden; }
+  .art :global(.art) { aspect-ratio: 16 / 7; display: block; width: 100%; }
+  .body { padding: 1.1rem 1.25rem 1.25rem; display: flex; flex-direction: column; flex: 1; font-family: var(--sans); }
+  .tags { display: flex; gap: 0.35rem; margin: 0 0 0.6rem; }
+  .tags span { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--color-primary-dark); background: var(--color-primary-tint); padding: 0.2rem 0.45rem 0.1rem; border-radius: 3px; }
+  .tags span:first-child { background: var(--color-primary); color: #fff; }
+  h3, .h3 { font-size: var(--t-md); margin: 0 0 0.2rem; }
+  .addr { margin: 0 0 0.6rem; color: var(--color-muted); font-size: 0.95rem; }
+  .facts { margin: 0 0 0.6rem; font-size: 1rem; }
+  .hl { margin: 0 0 0.75rem; padding-left: 1.1em; font-size: 0.95rem; color: var(--color-text); }
+  .hl li { margin-bottom: 0.2rem; }
+  .hl li::marker { color: var(--color-primary); }
+  .with, .dcg { margin: 0 0 0.25rem; font-size: 0.85rem; color: var(--color-muted); }
+  .actions { margin-top: auto; padding-top: 0.9rem; display: flex; flex-wrap: wrap; gap: 0.6rem; }
+  .actions .btn { padding: 0.65rem 0.95rem 0.55rem; font-size: 0.95rem; }
+  .note { margin: 1.5rem 0 0; font-family: var(--sans); font-size: var(--t-sm); color: var(--color-muted); }
+  .listings:not(.band--granite):not(.band--alt) .cards > li { background: var(--color-surface); }
+</style>

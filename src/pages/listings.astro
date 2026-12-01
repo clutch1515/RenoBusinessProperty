@@ -1,0 +1,66 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Listings from '../components/Listings.astro';
+import CtaBand from '../components/CtaBand.astro';
+import FinePrint from '../components/FinePrint.astro';
+import { activeListings } from '../data/listings';
+import { site } from '../data/site';
+
+const list = activeListings();
+const itemList = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: 'Current listings: Peter Larsen, CCIM, Dickson Commercial Group',
+  itemListElement: list.map((l, i) => ({ '@type': 'ListItem', position: i + 1, url: l.url, name: `${l.name}, ${l.address}, ${l.city}, NV` })),
+};
+---
+<Base
+  title="Commercial Listings in Reno & Northern Nevada"
+  ogTitle="Current listings"
+  description="Peter Larsen’s current commercial listings for lease and sale in Reno, Sparks, and Northern Nevada, offered through Dickson Commercial Group."
+>
+  {list.length > 0 && <script slot="head" type="application/ld+json" set:html={JSON.stringify(itemList)} />}
+  <PageHero
+    eyebrow="Listings"
+    title="Current listings"
+    lede={list.length > 0
+      ? 'Space I’m marketing right now. Each listing links to the full details, photos, and flyer on Dickson Commercial Group’s site.'
+      : 'I don’t have a property on the market right now. A lot of good space never gets a public listing, though, so tell me what you need and I’ll look.'}
+    actions={[
+      { label: `Call Peter: ${site.phone}`, href: site.phoneHref },
+      { label: 'All DCG listings', href: 'https://dicksoncg.com/property-search/', quiet: true },
+    ]}
+    art="site"
+  />
+
+  <section class="band band--granite">
+    <div class="wrap">
+      {list.length > 0 && (
+        <Fragment>
+          <h2 class="visually-hidden">Listings</h2>
+          <Listings section={false} />
+          <p class="note" data-listings-note>Information deemed reliable but not guaranteed and subject to change or withdrawal. Listings are offered through Dickson Commercial Group, Nevada license S.195204.</p>
+        </Fragment>
+      )}
+      <div class="empty" data-listings-empty hidden={list.length > 0}>
+        <h2>Looking for space that isn’t listed?</h2>
+        <p>I don’t have a property on the market right now. Send me the size, the area, how you’ll use the space, and your timing. I’ll check what’s coming available, including space that isn’t on the market yet, and Dickson Commercial Group’s full inventory.</p>
+        <p><a class="btn" href={`mailto:${site.email}?subject=${encodeURIComponent('Space search')}`}>Email me your requirements</a> <a class="btn btn--quiet" href="https://dicksoncg.com/property-search/">Browse all DCG listings</a></p>
+      </div>
+    </div>
+  </section>
+
+  <CtaBand
+    title="Don’t see the right fit?"
+    text="Send me the size, the area, how you’ll use the space, and your timing. I’ll check what’s coming available, including space that isn’t publicly listed yet."
+    subject="Space search"
+  />
+  <FinePrint disclaimer="Listing information comes from the marketing materials for each property and may change. Confirm all details with the listing agent before relying on them. Brokerage services are provided through Dickson Commercial Group." />
+</Base>
+
+<style>
+  .note { margin: 1.5rem 0 0; font-family: var(--sans); font-size: var(--t-sm); color: var(--color-muted); max-width: 48rem; }
+  .empty { max-width: 44rem; }
+  .empty .btn { margin: 0.5rem 0.5rem 0 0; }
+</style>
