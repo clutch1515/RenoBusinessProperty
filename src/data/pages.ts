@@ -5,7 +5,7 @@ export interface PageMeta { name: string; card: string; image?: string }
 export const pages: Record<string, PageMeta> = {
   '/': { name: 'Home', card: 'Commercial real estate decisions in Reno & Sparks' },
   '/property-owners/': { name: 'Property owners', card: 'Sell, hold, or renew? Start with the numbers.', image: 'rbp-property-owners.jpg' },
-  '/commercial-property-values/': { name: 'Property values & investing', card: 'What is a Reno commercial property worth?' },
+  '/commercial-property-values/': { name: 'Property values & investing', card: 'What’s a Reno commercial property worth?' },
   '/tenants-buyers/': { name: 'Tenants & buyers', card: 'Find space that fits the way you work.', image: 'rbp-tenants-buyers.jpg' },
   '/retail-storefronts/': { name: 'Retail & storefronts', card: 'A storefront has to work at street level.', image: 'rbp-retail-storefronts.jpg' },
   '/flex-warehouse-space/': { name: 'Flex & warehouse space', card: 'Flex and warehouse space in Reno & Sparks', image: 'rbp-flex-warehouse.jpg' },

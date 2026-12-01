@@ -21,21 +21,21 @@ const guides = await articlesById([
 const paths = [
   {
     q: 'What should I do with my property?',
-    text: 'Compare value, holding versus selling, and lease renewals. Consider how a potential 1031 exchange fits your next purchase with your tax and exchange advisers.',
+    text: 'Compare value, selling versus holding, and lease renewals. If a 1031 exchange is on the table, bring your tax and exchange advisers in early.',
     href: '/property-owners/',
-    cta: 'Explore owner scenarios',
+    cta: 'Start here if you own',
   },
   {
     q: 'Will this space work for my business?',
     text: 'Check whether the space fits your operation, compare leasing with buying, and understand the full occupancy cost before committing.',
     href: '/tenants-buyers/',
-    cta: 'Explore business-space decisions',
+    cta: 'Start here if you need space',
   },
   {
     q: 'Do the numbers support the investment?',
     text: 'Put cap rates in context, test acquisition assumptions, and weigh the cost and potential of repositioning a property.',
     href: '/commercial-property-values/',
-    cta: 'Explore investment value scenarios',
+    cta: 'Start here if you’re investing',
   },
 ];
 
@@ -50,21 +50,21 @@ const types = [
 ---
 <Base
   title="Reno & Sparks Commercial Real Estate | Peter Larsen, CCIM"
-  ogTitle="Clear advice for your next commercial property decision"
+  ogTitle="Know the numbers before you sign, sell, or renew"
   description="Commercial real estate guidance for Reno and Sparks property owners, tenants, and investors from Peter Larsen, CCIM, with Dickson Commercial Group."
 >
   <section class="hero">
     <div class="wrap hero-grid">
       <div class="hero-copy">
         <p class="eyebrow">Reno · Sparks · Northern Nevada</p>
-        <h1>Clear advice for your next commercial property decision.</h1>
+        <h1>Know the numbers before you sign, sell, or renew.</h1>
         <p class="lede">
-          Buying, leasing, selling, or deciding what comes next? Peter Larsen, CCIM, helps Reno and Sparks
+          Buying, leasing, selling, or deciding what comes next? I help Reno and Sparks
           owners, businesses, and investors compare the options and understand the numbers.
         </p>
         <div class="actions">
           <a class="btn" href={site.phoneHref}>Call Peter: {site.phone}</a>
-          <a class="btn btn--quiet" href="#decision-paths">Choose your starting point</a>
+          <a class="btn btn--quiet" href="#decision-paths">Start with your question</a>
         </div>
       </div>
       <div class="hero-map" id="submarkets">
@@ -89,7 +89,7 @@ const types = [
 
   <section class="band">
     <div class="wrap">
-      <h2>Local context. Property-specific questions.</h2>
+      <h2>Different buildings, different questions.</h2>
       <p class="lede measure">The right questions change with the building, the business, and the location.</p>
       <ul class="types">
         {types.map((t) => (
@@ -101,7 +101,7 @@ const types = [
       </ul>
       <p class="compare">
         Weighing <a href="/submarkets/south-meadows/">South Meadows</a> against <a href="/submarkets/sparks-north-valleys/">Sparks</a>, or <a href="/submarkets/midtown-downtown-reno/">Downtown</a> against the <a href="/submarkets/tahoe-reno-industrial-center/">TRIC corridor</a>?
-        <a href="/about-contact/#inquiry">Compare locations with Peter</a>
+        <a href="/about-contact/#inquiry">Let’s compare locations</a>
       </p>
     </div>
   </section>
@@ -129,7 +129,7 @@ const types = [
 
   <CtaBand
     title="Have a property question?"
-    text="Call or email Peter directly. Bring the address, the lease, or just the question."
+    text="Call or email me directly. Bring the address, the lease, or just the question."
   />
 </Base>
 

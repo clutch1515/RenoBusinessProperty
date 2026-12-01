@@ -21,18 +21,18 @@ export const ownerFaqs = [
   },
   {
     q: 'What should I fix before listing?',
-    a: 'Fix what a buyer or tenant would otherwise use to cut the price or walk away: roof leaks, HVAC problems, life-safety items, and obvious deferred maintenance. Cosmetic upgrades often do not pay for themselves, especially if the next tenant will remodel anyway. Gather your repair records too, because documentation reduces a buyer’s uncertainty. <a href="/insights/prepare-vacant-commercial-space-to-lease/">Preparing a vacant space to lease</a>.',
+    a: 'Fix what a buyer or tenant would otherwise use to cut the price or walk away: roof leaks, HVAC problems, life-safety items, and obvious deferred maintenance. Cosmetic upgrades often don’t pay for themselves, especially if the next tenant will remodel anyway. Gather your repair records too, because documentation reduces a buyer’s uncertainty. <a href="/insights/prepare-vacant-commercial-space-to-lease/">Preparing a vacant space to lease</a>.',
   },
 ];
 
 export const tenantFaqs = [
   {
     q: 'How much space do I actually need?',
-    a: 'Start from how you operate, not a square-foot rule of thumb: headcount, equipment, storage, customer areas, and loading. Plan for growth over the lease term, since moving mid-lease is expensive, but avoid paying for space you will not use. A rough list of rooms and functions narrows the search quickly. <a href="/insights/warehouse-flex-space-requirements-checklist/">The flex and warehouse requirements checklist</a> is a good starting point for industrial users.',
+    a: 'Start from how you operate, not a square-foot rule of thumb: headcount, equipment, storage, customer areas, and loading. Plan for growth over the lease term, since moving mid-lease is expensive, but avoid paying for space you won’t use. A rough list of rooms and functions narrows the search quickly. <a href="/insights/warehouse-flex-space-requirements-checklist/">The flex and warehouse requirements checklist</a> is a good starting point for industrial users.',
   },
   {
     q: 'What does a triple net (NNN) lease really cost me each month?',
-    a: 'Your monthly cost is base rent plus your share of property taxes, insurance, and common area maintenance (CAM), and usually your own utilities and janitorial on top. Ask the landlord for the current NNN estimate and the actual history for recent years, along with what is excluded and whether any increases are capped. Budget for those charges to change during the lease. <a href="/insights/what-does-nnn-mean-commercial-lease/">What NNN charges include</a>.',
+    a: 'Your monthly cost is base rent plus your share of property taxes, insurance, and common area maintenance (CAM), and usually your own utilities and janitorial on top. Ask the landlord for the current NNN estimate and the actual history for recent years, along with what’s excluded and whether any increases are capped. Budget for those charges to change during the lease. <a href="/insights/what-does-nnn-mean-commercial-lease/">What NNN charges include</a>.',
   },
   {
     q: 'Lease or buy?',
@@ -51,7 +51,7 @@ export const tenantFaqs = [
 export const investorFaqs = [
   {
     q: 'What cap rates are trading in Reno right now?',
-    a: 'It depends on the property type, location, tenant quality, and lease terms, and cap rates move with interest rates and buyer demand, so any number published here would go stale quickly. A leased industrial building with a strong tenant and a small retail center with short leases can trade at very different cap rates in the same month. Call me for recent verified sales of properties like the one you are considering. <a href="/insights/what-is-a-cap-rate-commercial-real-estate/">How to read a cap rate</a>.',
+    a: 'It depends on the property type, location, tenant quality, and lease terms, and cap rates move with interest rates and buyer demand, so any number published here would go stale quickly. A leased industrial building with a strong tenant and a small retail center with short leases can trade at very different cap rates in the same month. Call me for recent verified sales of properties like the one you’re considering. <a href="/insights/what-is-a-cap-rate-commercial-real-estate/">How to read a cap rate</a>.',
   },
   {
     q: 'Is industrial in the Tahoe-Reno Industrial Center (TRIC) still a good bet?',

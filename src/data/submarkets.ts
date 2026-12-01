@@ -62,7 +62,7 @@ export const submarkets: Submarket[] = [
       'Downtown has its own mixed-use zoning districts, and MidTown sits along a corridor the city has planned for mixed use. Confirm the current zoning district and permitted uses for the specific parcel before relying on a listing description.',
     ],
     checks: [
-      { h: 'Parking you can count on', text: 'Find out what is actually available to your customers and staff at your busiest hours, not what is nearby on paper.' },
+      { h: 'Parking you can count on', text: 'Find out what’s actually available to your customers and staff at your busiest hours, not what’s nearby on paper.' },
       { h: 'Change-of-use triggers', text: 'A new use, such as retail to restaurant, can trigger building code upgrades for fire separation, restrooms, accessibility, or occupancy.' },
       { h: 'Building systems and age', text: 'Ask about the roof, HVAC, electrical service, and plumbing. In older buildings, ask what was updated and when.' },
       { h: 'Restaurant infrastructure', text: 'Grease interceptors, hood and exhaust routes, gas service, and ventilation are expensive to add if the space has never had them.' },
@@ -119,7 +119,7 @@ export const submarkets: Submarket[] = [
     description: 'Flex, warehouse, and neighborhood retail space in Sparks, Spanish Springs, and Reno’s North Valleys: access, jurisdictions, and what to check.',
     cardTitle: 'Flex, industrial & retail in Sparks and the North Valleys',
     h1: 'Sparks and the North Valleys',
-    lede: 'Industrial and flex space along I-80 and US-395, plus neighborhood retail in fast-growing residential areas. Three different jurisdictions can apply, so start by confirming which one you are in.',
+    lede: 'Industrial and flex space along I-80 and US-395, plus neighborhood retail in fast-growing residential areas. Three different jurisdictions can apply, so start by confirming which one you’re in.',
     mapNote: 'Flex, industrial, and neighborhood retail along I-80 and US-395.',
     intro: [
       'Sparks is its own city, east of Reno along I-80. Its older industrial areas sit close to the freeway and the rail line, with newer retail and residential growth to the north in Spanish Springs and around the Pyramid Highway.',
@@ -143,7 +143,7 @@ export const submarkets: Submarket[] = [
       { h: 'Which jurisdiction', text: 'Confirm whether the parcel is in Sparks, Reno, or unincorporated Washoe County before checking zoning or planning a build-out.' },
       { h: 'Loading and truck access', text: 'Match dock-high versus grade-level doors, turning radius, and trailer parking to your actual deliveries.' },
       { h: 'Power and clear height', text: 'Ask for the electrical service size and the clear height under the lowest obstruction, not just the roof peak.' },
-      { h: 'Outside storage and yard', text: 'Outdoor storage, fleet parking, and fenced yards are often limited by zoning or the lease. Confirm what is allowed.' },
+      { h: 'Outside storage and yard', text: 'Outdoor storage, fleet parking, and fenced yards are often limited by zoning or the lease. Confirm what’s allowed.' },
       { h: 'Floodplain and drainage', text: 'Check flood maps and ask about past drainage issues, especially in lower parts of the valley.' },
       { h: 'Workforce and customer commute', text: 'Map the drive for your employees and customers at the hours they will actually travel.' },
     ],
@@ -172,7 +172,7 @@ export const submarkets: Submarket[] = [
     lede: 'A large industrial park east of Sparks along I-80, in Storey County, built for distribution, manufacturing, and data centers. Utilities, labor, and building specs matter more here than street visibility.',
     mapNote: 'Large-format distribution and industrial space east along I-80.',
     intro: [
-      'The Tahoe-Reno Industrial Center sits in McCarran, east of Sparks along I-80, and is reached mainly from the USA Parkway interchange. It is in Storey County, not Washoe County, and it is home to large manufacturing, distribution, and technology operations, including Tesla’s Gigafactory Nevada.',
+      'The Tahoe-Reno Industrial Center sits in McCarran, east of Sparks along I-80, and is reached mainly from the USA Parkway interchange. It’s in Storey County, not Washoe County, and it’s home to large manufacturing, distribution, and technology operations, including Tesla’s Gigafactory Nevada.',
       'USA Parkway runs south from I-80 through the park to US-50, linking it with the Fernley, Dayton, and Carson City areas.',
     ],
     types: [
