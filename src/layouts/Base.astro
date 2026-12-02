@@ -59,6 +59,7 @@ const graph: Record<string, unknown>[] = [
       { '@type': 'AdministrativeArea', name: 'Storey County, NV' },
     ],
     employee: { '@id': `${B}/#peter` },
+    sameAs: [site.profiles.linkedin],
     parentOrganization: { '@id': 'https://dicksoncg.com/#organization' },
   },
   {
@@ -81,7 +82,7 @@ const graph: Record<string, unknown>[] = [
     telephone: '+1-775-762-5179',
     email: site.email,
     worksFor: { '@id': 'https://dicksoncg.com/#organization' },
-    sameAs: ['https://dicksoncg.com/team-members/peter-larsen/'],
+    sameAs: Object.values(site.profiles),
     hasCredential: [
       { '@type': 'EducationalOccupationalCredential', name: 'Certified Commercial Investment Member (CCIM)', credentialCategory: 'Professional designation', recognizedBy: { '@type': 'Organization', name: 'CCIM Institute' } },
       { '@type': 'EducationalOccupationalCredential', name: 'Nevada real estate license S.195204', credentialCategory: 'license', recognizedBy: { '@type': 'GovernmentOrganization', name: 'Nevada Real Estate Division' } },

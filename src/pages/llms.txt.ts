@@ -15,6 +15,7 @@ export const GET: APIRoute = async () => {
     `> Commercial real estate guidance for Reno and Sparks, Nevada, from ${site.agent}, ${site.title.toLowerCase()} with ${site.brokerage}. Covers property owners, tenants and business buyers, and investors, across retail, flex and warehouse, and office property.`,
     '',
     `Contact: ${site.phone}, ${site.email}. Office: ${site.address}. ${site.license}.`,
+    `Profiles: LinkedIn ${site.profiles.linkedin} · Dickson Commercial Group ${site.profiles.dcg}`,
     'Content is educational and is not legal, tax, or appraisal advice. Example figures in articles are hypothetical unless a source is cited.',
     '',
     '## Main pages',

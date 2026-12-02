@@ -11,6 +11,12 @@ export const site = {
   email: 'plarsen@dicksoncg.com',
   brokerage: 'Dickson Commercial Group',
   brokerageUrl: 'https://dicksoncg.com',
+  // Peter's profiles elsewhere. Used for visible links and the schema `sameAs` list.
+  // Add the Google Business Profile and the CCIM chapter board page once available.
+  profiles: {
+    linkedin: 'https://www.linkedin.com/in/peter-larsen-cre-mba-20a195393/',
+    dcg: 'https://dicksoncg.com/team-members/peter-larsen/',
+  },
   address: '6140 Plumas St., Suite 100, Reno, NV 89519',
   gaId: 'G-B7Z8JLHR7Z', // Google Analytics 4 measurement ID
 };
