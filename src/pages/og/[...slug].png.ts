@@ -14,6 +14,8 @@ const root = process.cwd();
 const font = (w: number) =>
   fs.readFile(path.join(root, `node_modules/@fontsource/overpass/files/overpass-latin-${w}-normal.woff`));
 const asset = (name: string) => path.join(root, 'src/assets/images', name);
+// The G badge (anchor, Peter Larsen, CCIM, Reno Business Property), text already outlined.
+const badge = (async () => (await fs.readFile(path.join(root, 'src/assets/brand/badge-g-white.svg'))).toString('base64'))();
 
 export const getStaticPaths = (async () => {
   const list: { slug: string; title: string; kicker: string; image?: string }[] = [];
@@ -52,10 +54,8 @@ export const GET: APIRoute = async ({ props }) => {
   );
   const right = photo
     ? { type: 'img', props: { src: `data:image/jpeg;base64,${photo}`, width: 470, height: 630, style: { objectFit: 'cover' } } }
-    : h('div', { display: 'flex', width: 300, height: 630, position: 'relative', background: '#105284' },
-        h('div', { position: 'absolute', left: 0, right: 0, top: 360, height: 14, background: '#ffffff', opacity: 0.9 }),
-        h('div', { position: 'absolute', top: 0, bottom: 0, left: 120, width: 14, background: '#ffffff', opacity: 0.9 }),
-        h('div', { position: 'absolute', top: 340, left: 100, width: 54, height: 54, borderRadius: 9999, background: '#009bd2', border: '8px solid #ffffff' }),
+    : h('div', { display: 'flex', width: 340, height: 630, alignItems: 'center', justifyContent: 'center', background: '#105284' },
+        { type: 'img', props: { src: `data:image/svg+xml;base64,${await badge}`, width: 240, height: 240 } },
       );
 
   const svg = await satori(

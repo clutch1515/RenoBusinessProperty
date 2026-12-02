@@ -11,7 +11,7 @@ const inSection = (item: (typeof nav)[number]) =>
   <div class="wrap bar">
     <div class="brand-block">
       <a class="brand" href="/" aria-label={`${site.brand}, home`}>
-        <svg class="brand-mark" aria-hidden="true" viewBox="0 0 32 32" width="32" height="32"><rect width="32" height="32" rx="5" fill="#082942"/><rect y="17" width="32" height="3" fill="#fff"/><rect x="12" width="3" height="32" fill="#fff"/><circle cx="13.5" cy="18.5" r="4" fill="#009bd2" stroke="#fff" stroke-width="1.75"/></svg>
+        <svg class="brand-mark" aria-hidden="true" viewBox="0 0 64 64" width="32" height="32"><g fill="none" stroke="currentColor" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="32" cy="9" r="4.5"/><path d="M32 13.5V55M21 20H43M13 39C15 51 24 56 32 56C40 56 49 51 51 39"/></g><g fill="currentColor"><circle cx="21" cy="20" r="3.9"/><circle cx="43" cy="20" r="3.9"/><path d="M7 44L12.5 33L19.5 42ZM57 44L51.5 33L44.5 42ZM27 53L32 62L37 53Z"/></g></svg>
         <span class="brand-text">
           <span class="brand-name">{site.brand}</span>
           <span class="brand-tag">{site.name}</span>
@@ -82,7 +82,7 @@ const inSection = (item: (typeof nav)[number]) =>
   .brand-block { display: flex; align-items: center; gap: 0.9rem; flex: none; }
   .brand { display: flex; align-items: center; gap: 0.65rem; text-decoration: none; color: var(--color-navy); }
   .brand:hover { color: var(--color-navy); text-decoration: none; }
-  .brand-mark { width: 2.1rem; height: 2.1rem; flex: none; display: block; }
+  .brand-mark { width: 2.25rem; height: 2.25rem; flex: none; display: block; color: var(--color-navy); }
   .brand-text { display: flex; flex-direction: column; gap: 0.2rem; }
   .brand-name { font-family: var(--sans); font-weight: 800; font-size: 1.25rem; letter-spacing: -0.01em; line-height: 1; padding-top: 0.15em; white-space: nowrap; }
   .brand-tag { font-family: var(--sans); font-weight: 600; font-size: 0.8rem; line-height: 1; color: var(--color-muted); white-space: nowrap; }

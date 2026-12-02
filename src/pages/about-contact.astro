@@ -55,6 +55,7 @@ const mail = `mailto:${site.email}?subject=${encodeURIComponent('Reno Business P
           <dd>{site.address}</dd>
         </dl>
         <p class="hint">A few useful details: the address or area, what you own or need, your timing, and the question in front of you.</p>
+        <img class="badge" src="/brand/badge-g-navy.svg" width="150" height="150" alt="Peter Larsen, CCIM, Reno Business Property, established 2019" loading="lazy" decoding="async" />
       </div>
     </div>
   </section>
@@ -93,5 +94,6 @@ const mail = `mailto:${site.email}?subject=${encodeURIComponent('Reno Business P
   dd { margin: 0; }
   dd a { font-family: var(--sans); font-weight: 700; font-size: var(--t-md); word-break: break-word; }
   .hint { color: var(--color-muted); font-size: 1rem; margin: 0; }
+  .badge { display: block; width: 150px; height: 150px; margin: 1.75rem auto 0; }
   @media (max-width: 62rem) { .about { grid-template-columns: 1fr; } }
 </style>
