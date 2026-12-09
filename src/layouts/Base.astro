@@ -45,8 +45,10 @@ const graph: Record<string, unknown>[] = [
   {
     '@type': 'RealEstateAgent',
     '@id': `${B}/#business`,
-    name: site.brand,
-    alternateName: site.name,
+    // Matches the Google Business Profile name exactly (Peter, 2026-12-09).
+    // The site's visible brand and WebSite name stay "Peter Larsen, CCIM".
+    name: site.name,
+    alternateName: site.brand,
     url: `${B}/`,
     telephone: '+1-775-762-5179',
     email: site.email,

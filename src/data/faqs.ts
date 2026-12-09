@@ -23,6 +23,10 @@ export const ownerFaqs = [
     q: 'What should I fix before listing?',
     a: 'Fix what a buyer or tenant would otherwise use to cut the price or walk away: roof leaks, HVAC problems, life-safety items, and obvious deferred maintenance. Cosmetic upgrades often don’t pay for themselves, especially if the next tenant will remodel anyway. Gather your repair records too, because documentation reduces a buyer’s uncertainty. <a href="/insights/prepare-vacant-commercial-space-to-lease/">Preparing a vacant space to lease</a>.',
   },
+  {
+    q: 'Do you manage commercial property?',
+    a: 'Not personally. My work is sales, leasing, and the decisions around them. Dickson Commercial Group has its own management team, DCG Management (DCGM), for office, industrial, retail, multifamily, and mixed-use buildings in Northern Nevada. If you need a property manager, I’m happy to introduce you.',
+  },
 ];
 
 export const tenantFaqs = [
