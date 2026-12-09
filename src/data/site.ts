@@ -42,3 +42,24 @@ export const topics = [
   { id: 'ownership', label: 'Property ownership', blurb: 'Value, renewals, improvements, and timing for owners.' },
   { id: 'retail-industrial', label: 'Retail & flex', blurb: 'Check whether the space fits the operation.' },
 ] as const;
+
+/** A "send me your requirements" email with a short template, so the first email has what
+ *  Peter needs and says which page it came from (lets him record the lead source). */
+export function requirementMail(what: string, page: string) {
+  const subject = `${what[0].toUpperCase()}${what.slice(1)} requirement`;
+  const body = [
+    'Hi Peter,',
+    '',
+    `I'm looking for ${what} in Northern Nevada.`,
+    '',
+    'Area or submarket:',
+    'Size (square feet, or number of people):',
+    'Lease or buy:',
+    'Budget:',
+    'Timing:',
+    'How I will use the space:',
+    '',
+    `(Sent from renobusinessproperty.com${page})`,
+  ].join('\n');
+  return `mailto:${site.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+}

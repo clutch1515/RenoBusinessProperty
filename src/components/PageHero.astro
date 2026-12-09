@@ -8,14 +8,18 @@ interface Props {
   /** width / height of the image. Header photos are 1264x848 (3:2). */
   ratio?: string;
   eyebrow?: string;
+  /** Put the eyebrow inside the H1, so the heading names the topic (property-type pages) */
+  eyebrowInH1?: boolean;
 }
-const { title, lede, actions = [], art, image, alt = '', caption, ratio = '3 / 2', eyebrow } = Astro.props;
+const { title, lede, actions = [], art, image, alt = '', caption, ratio = '3 / 2', eyebrow, eyebrowInH1 = false } = Astro.props;
 ---
 <section class="page-hero">
   <div class="wrap grid">
     <div class="copy">
-      {eyebrow && <p class="eyebrow">{eyebrow}</p>}
-      <h1>{title}</h1>
+      {eyebrow && !eyebrowInH1 && <p class="eyebrow">{eyebrow}</p>}
+      {eyebrowInH1 && eyebrow
+        ? <h1><span class="eyebrow h1-topic">{eyebrow}</span> {title}</h1>
+        : <h1>{title}</h1>}
       <p class="lede">{lede}</p>
       {actions.length > 0 && (
         <div class="actions">
@@ -34,6 +38,7 @@ const { title, lede, actions = [], art, image, alt = '', caption, ratio = '3 / 2
   .page-hero { padding-block: clamp(2.5rem, 6vw, 4.5rem); }
   .grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(2rem, 5vw, 4.5rem); align-items: center; }
   h1 { max-width: 15ch; }
+  .h1-topic { display: block; max-width: none; }
   .lede { max-width: 34rem; }
   .photo { margin: 0; position: relative; }
   /* Photos keep their own shape (no cropping) and never grow past their real size */

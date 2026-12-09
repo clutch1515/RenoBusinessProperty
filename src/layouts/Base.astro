@@ -119,7 +119,7 @@ if (crumbs.length) {
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
-    <link rel="canonical" href={canonical} />
+    {!noindex && <link rel="canonical" href={canonical} />}
     {noindex && <meta name="robots" content="noindex" />}
     <link rel="icon" href="/favicon.ico" sizes="48x48" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
@@ -153,13 +153,25 @@ if (crumbs.length) {
           function gtag(){dataLayer.push(arguments);}
           gtag('js', new Date());
           gtag('config', gaId);
-          // Count phone, email, and newsletter clicks as GA events.
+          // Count lead actions as GA events. These are clicks, not sent emails or calls:
+          // a click shows intent; Peter's inbox and call log confirm the inquiry.
+          //   contact_click      phone, or a general email
+          //   requirements_click "send your requirements" emails (property-type pages)
+          //   flyer_request      "Request the flyer" on a listing
+          //   listing_click      "View full listing" (DCG's LoopLink page)
+          //   newsletter_click   MailerLite signup page
           document.addEventListener('click', function (e) {
             var a = e.target.closest && e.target.closest('a[href]');
             if (!a) return;
             var h = a.getAttribute('href');
             if (h.indexOf('tel:') === 0) gtag('event', 'contact_click', { method: 'phone', link_url: h });
-            else if (h.indexOf('mailto:') === 0) gtag('event', 'contact_click', { method: 'email', link_url: h.split('?')[0] });
+            else if (h.indexOf('mailto:') === 0) {
+              var subj = decodeURIComponent((h.match(/[?&]subject=([^&]*)/) || [])[1] || '');
+              if (/^Flyer request/.test(subj)) gtag('event', 'flyer_request', { listing: subj.replace(/^Flyer request: /, '') });
+              else if (/ requirement$/.test(subj)) gtag('event', 'requirements_click', { method: 'email', subject: subj });
+              else gtag('event', 'contact_click', { method: 'email', link_url: h.split('?')[0] });
+            }
+            else if (h.indexOf('looplink.dicksoncg.com') !== -1) gtag('event', 'listing_click', { link_url: h });
             else if (h.indexOf('subscribepage.io') !== -1) gtag('event', 'newsletter_click', { link_url: h });
           });
         </script>

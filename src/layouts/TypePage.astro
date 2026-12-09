@@ -11,7 +11,8 @@ import RecentWork from '../components/RecentWork.astro';
 import Listings from '../components/Listings.astro';
 import type { ListingType } from '../data/listings';
 import type { DealType } from '../data/deals';
-import { site } from '../data/site';
+import { site, requirementMail } from '../data/site';
+import { activeListings } from '../data/listings';
 import { submarketByZone } from '../data/submarkets';
 import { articlesById } from '../lib/articles';
 
@@ -36,6 +37,10 @@ const guides = await articlesById(p.guides);
 // Flex listings belong on the industrial page.
 const listingTypes = [...p.dealTypes, ...(p.dealTypes.includes('industrial') ? ['flex'] : [])] as ListingType[];
 const areas = p.areas.map(submarketByZone);
+// When Peter has no listing of this type, say so plainly and offer to find options.
+const noListings = activeListings({ types: listingTypes }).length === 0;
+const lower = p.typeName.charAt(0).toLowerCase() + p.typeName.slice(1);
+const requestHref = requirementMail(lower, Astro.url.pathname);
 ---
 <Base title={p.seoTitle} ogTitle={p.title} description={p.description}>
   <PageHero
@@ -48,7 +53,8 @@ const areas = p.areas.map(submarketByZone);
     image={p.image}
     alt={p.alt}
     caption={p.caption}
-    eyebrow="Property types"
+    eyebrow={`${p.typeName} in Reno & Sparks`}
+    eyebrowInH1
   />
 
   <section id="property-checks" class="band band--granite">
@@ -87,6 +93,28 @@ const areas = p.areas.map(submarketByZone);
   </section>
 
   <Listings types={listingTypes} title="Available now" band="granite" />
+  {noListings && (
+    <section class="band band--granite" id="find-space">
+      <div class="wrap split">
+        <div>
+          <h2>Looking for {lower} that’s available now?</h2>
+          <p>I don’t have my own listing for this kind of space right now, so you won’t see one here. Send me your requirements and I’ll pull together the options that fit, including Dickson Commercial Group’s inventory and space that’s coming available but isn’t advertised yet.</p>
+        </div>
+        <div>
+          <p class="muted">The email opens with a short template. These five answers are enough to start:</p>
+          <ul class="prose">
+            <li>Area or submarket</li>
+            <li>Size, or how many people</li>
+            <li>Lease or buy</li>
+            <li>Budget</li>
+            <li>When you need to move in</li>
+          </ul>
+          <p><a class="btn" href={requestHref}>Send your requirements</a></p>
+          <p class="meta"><a href="/listings/">See my current listings</a></p>
+        </div>
+      </div>
+    </section>
+  )}
 
   <RecentWork types={p.dealTypes} limit={3} more band="alt" title={p.dealTypes.includes('retail') ? 'Selected retail work' : p.dealTypes.includes('office') ? 'Selected office work' : 'Selected industrial and land work'} />
 

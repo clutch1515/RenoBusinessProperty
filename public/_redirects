@@ -13,3 +13,5 @@
 /2026/*             /market-insights/    301
 /submarkets         /#submarkets         301
 /submarkets/        /#submarkets         301
+/insights/          /market-insights/    301
+/insights           /market-insights/    301
