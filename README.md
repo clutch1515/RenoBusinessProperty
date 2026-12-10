@@ -11,18 +11,45 @@ Static site built with [Astro](https://astro.build), hosted on Cloudflare Pages.
    ```
    ---
    title: "Headline as it appears on the page"
-   seoTitle: "Shorter title for Google | Reno Business Property"   # optional
-   description: "One or two sentences for search results."
-   summary: "One line shown in article lists."                    # optional
-   date: 2026-12-01
+   seoTitle: "Shorter title for Google"          # optional; 60 characters max, no site name
+   description: "One or two sentences for search results."   # 155 characters max
+   summary: "One line shown in article lists."
+   date: 2026-12-01                             # the actual publish date
    topics: [market-updates, ownership]   # any of: market-updates, ownership, leasing, retail-industrial
+   image: "my-new-guide.jpg"                    # optional featured image in src/assets/images/
+   imageAlt: "What the image shows"             # required when image is set
+   imageCaption: "Caption"                      # optional
    draft: false
    ---
    ```
 3. Commit and push. Cloudflare rebuilds and publishes in about a minute.
 
 Each article gets a social share image and an `llms.txt` entry automatically.
-Titles over 60 characters drop the " | Reno Business Property" suffix on their own.
+" | Peter Larsen, CCIM" is added to the page title when it fits in 60 characters.
+
+### Article check (runs before every build)
+
+`npm run build` first runs `scripts/check-articles.mjs`. If an article breaks a rule
+below, the build stops, Cloudflare doesn't deploy, and the log names the file, line,
+problem, and fix. Run it on its own with `npm run check:articles`.
+
+- **Errors (stop the deploy):** SEO title over 60 characters; description over 155;
+  missing title, description, date, or topics; an invalid date or topic; a featured
+  or inline image without alt text, or an image file that doesn't exist; em dashes;
+  an H1 inside the article body; no educational disclaimer; a link to a page that
+  doesn't exist; "CCIM, MBA"; "I-80 corridor"; "plain-English"; "in today's
+  market"; "Whether you're…"; unlock, empower, streamline, seamless, robust.
+- **Warnings (printed only):** words that are fine in some uses (navigate,
+  landscape, leverage as a verb), "not just X, but Y", "talk through" / "work
+  through", exclamation points, no "Related guides" section, no summary, a future
+  date, and the site name inside seoTitle.
+
+Issues already present in older articles on 2026-12-10 are listed in
+`scripts/article-baseline.json` and skipped, so they never block a deploy. A new
+issue, even in an old article, still fails. If you fix an old issue, the check tells
+you which baseline line to delete. Don't add new articles to the baseline.
+
+Tests for the check: `npm run test:articles`.
 
 ## Listings
 
