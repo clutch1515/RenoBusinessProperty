@@ -5,6 +5,9 @@ description: "What makes a strong retail location? How visibility, access, traff
 summary: "A new 2,465 SF Starbucks drive-thru on USA Parkway is a good reminder that a property's value often comes down to how well it works for the business using it."
 date: 2026-12-10
 topics: [market-updates, retail-industrial, ownership]
+image: "retail-site-selection-northern-nevada.jpg"
+imageAlt: "Conceptual illustration of a commercial drive-thru retail property highlighting the importance of location and property design."
+imageCaption: "Location, accessibility, and property functionality can be as important as building size. Conceptual illustration, not the USA Parkway Starbucks development."
 draft: false
 ---
 A new development in Northern Nevada offers a useful reminder that successful commercial properties aren't necessarily the largest. They're the ones that work for the businesses occupying them.

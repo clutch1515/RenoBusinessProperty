@@ -33,7 +33,12 @@ const h = (type: string, style: Record<string, unknown>, ...children: (Node | st
 export const GET: APIRoute = async ({ props }) => {
   const { title, kicker, image, full } = props as { title: string; kicker: string; image?: string; full?: boolean };
   if (full && image) {
-    const art = await sharp(await fs.readFile(asset(image))).resize(1200, 630, { fit: 'cover', position: 'centre' }).png({ compressionLevel: 9 }).toBuffer();
+    // Fit the whole artwork (so its own headline and band aren't cropped) and
+    // fill any side margins with a soft, darkened blur of the same art.
+    const src = await fs.readFile(asset(image));
+    const bg = await sharp(src).resize(1200, 630, { fit: 'cover' }).blur(28).modulate({ brightness: 0.85 }).toBuffer();
+    const fg = await sharp(src).resize(1200, 630, { fit: 'inside' }).toBuffer();
+    const art = await sharp(bg).composite([{ input: fg, gravity: 'centre' }]).png({ compressionLevel: 9 }).toBuffer();
     return new Response(new Uint8Array(art), { headers: { 'Content-Type': 'image/png' } });
   }
   const [f400, f700, f800] = await Promise.all([font(400), font(700), font(800)]);
