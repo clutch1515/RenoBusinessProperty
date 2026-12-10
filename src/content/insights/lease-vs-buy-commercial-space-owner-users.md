@@ -1,7 +1,7 @@
 ---
 title: "Lease or Buy? A Practical Guide for Business Owners Choosing Commercial Space"
-seoTitle: "Lease or Buy Commercial Space? | Reno Business Property"
-description: "A plain-English comparison of leasing versus buying commercial space for Reno and Sparks business owners, covering cost, control, capital, and flexibility."
+seoTitle: "Lease or Buy Commercial Space?"
+description: "A practical comparison of leasing versus buying commercial space for Reno and Sparks business owners, covering cost, control, capital, and flexibility."
 summary: "How business owners can compare leasing and buying commercial space, including control, capital, flexibility, and long-term cost."
 date: "2026-10-12"
 topics: ["leasing"]

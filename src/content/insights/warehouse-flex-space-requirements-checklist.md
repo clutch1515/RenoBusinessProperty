@@ -1,6 +1,6 @@
 ---
 title: "Warehouse and Flex Space Requirements: Build the List Before You Tour"
-seoTitle: "Warehouse & Flex Space Checklist | Reno Business Property"
+seoTitle: "Warehouse & Flex Space Checklist"
 description: "Build your warehouse or flex space requirements before touring in Reno and Sparks: loading, clear height, power, yard, parking, office ratio, and zoning."
 summary: "A requirements checklist for businesses comparing warehouse, flex, distribution, and service space."
 date: "2026-10-11"

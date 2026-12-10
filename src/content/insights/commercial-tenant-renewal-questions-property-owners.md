@@ -1,6 +1,6 @@
 ---
 title: "Before Renewing a Commercial Tenant: Five Questions for Property Owners"
-seoTitle: "Tenant Renewal: 5 Questions for Owners | Reno Business Property"
+seoTitle: "Tenant Renewal: 5 Questions for Owners"
 description: "Before renewing a commercial tenant in Reno or Sparks, compare the full renewal with a realistic re-leasing scenario. Five questions owners should ask."
 summary: "Five questions commercial property owners should consider before negotiating a tenant renewal."
 date: "2026-10-11"

@@ -1,6 +1,6 @@
 ---
 title: "Preparing a Vacant Commercial Space to Lease"
-seoTitle: "How to Lease Vacant Commercial Space | Reno Business Property"
+seoTitle: "How to Lease Vacant Commercial Space"
 description: "How Reno and Sparks owners can prepare vacant retail, office, flex, or warehouse space to lease: accurate specs, clear costs, condition, and pricing."
 summary: "Practical steps commercial property owners can take to shorten vacancy and attract the right tenant."
 date: "2026-10-12"

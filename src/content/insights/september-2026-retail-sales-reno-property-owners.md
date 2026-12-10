@@ -46,3 +46,11 @@ Have a retail lease renewal, purchase, or space search coming up in Reno or Spar
 ## Sources
 
 [U.S. Census Bureau: Advance Monthly Sales for Retail and Food Services, September 2026, released October 15, 2026](https://www.census.gov/retail/marts/www/marts_current.pdf). See the release summary and Table 2. This link serves the latest report; earlier reports are available in the [Census Bureau’s historical release archive](https://www.census.gov/retail/marts/historic_releases.html). Figures above reflect the September advance release reviewed October 22, 2026.
+
+### Related guides
+
+- [Five questions before renewing a commercial tenant](/insights/commercial-tenant-renewal-questions-property-owners/)
+- [How to compare commercial spaces beyond the asking rent](/insights/compare-commercial-spaces-beyond-asking-rent/)
+- [What NNN means in a commercial lease](/insights/what-does-nnn-mean-commercial-lease/)
+
+*This article is educational and does not replace legal, tax, accounting, appraisal, zoning, engineering, or environmental advice.*

@@ -1,6 +1,6 @@
 ---
 title: "Before You Lease: Verify That Your Business Use Fits the Location"
-seoTitle: "Verify Zoning Before You Lease in Reno | Reno Business Property"
+seoTitle: "Verify Zoning Before You Lease in Reno"
 description: "Before signing a commercial lease in Reno or Sparks, confirm zoning, permits, and licensing for your business use. A step-by-step guide for tenants."
 summary: "Why Reno-area tenants should verify zoning, licensing, and use requirements before committing to commercial space."
 date: "2026-10-11"

@@ -1,6 +1,6 @@
 ---
 title: "What a Commercial Real Estate Letter of Intent Does and Does Not Do"
-seoTitle: "Commercial Real Estate LOI Explained | Reno Business Property"
+seoTitle: "Commercial Real Estate LOI Explained"
 description: "What a commercial real estate letter of intent (LOI) does and does not do, which terms belong in it, and which provisions may be binding. A plain guide."
 summary: "What a letter of intent does in a commercial lease or purchase negotiation, and what to settle in it."
 date: "2026-10-11"

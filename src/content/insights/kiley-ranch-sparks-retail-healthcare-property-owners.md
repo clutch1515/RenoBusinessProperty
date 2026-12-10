@@ -44,3 +44,11 @@ If you own retail property in Sparks or Spanish Springs and are thinking about a
 ## Sources and project details
 
 [Renown Health, September 22, 2026: Kiley Ranch outpatient center announcement](https://www.renown.org/about/newsroom/renown-health-breaks-ground-on-new-ambulatory-care-center-in-sparks); [Barclay Group: Kiley Ranch Marketplace development overview](https://barclaygroup.com/project/kiley-ranch/); [Northern Nevada Business Weekly, August 11, 2026: Smith's Marketplace announcement](https://www.nnbw.com/news/2026/aug/11/smiths-to-build-new-store-in-sparks/); [Northern Nevada Business Weekly, November 3, 2026: Renown opening timeline](https://www.nnbw.com/news/2026/nov/03/bring-healthcare-to-where-people-live/). Project sizes, tenants and timelines reflect publicly available information reviewed November 6, 2026 and may change.
+
+### Related guides
+
+- [Retail site selection checklist for Reno and Sparks](/insights/retail-site-selection-checklist-reno-sparks/)
+- [Five questions before renewing a commercial tenant](/insights/commercial-tenant-renewal-questions-property-owners/)
+- [Preparing for a commercial property value review](/insights/prepare-commercial-property-value-review/)
+
+*This article is educational and does not replace legal, tax, accounting, appraisal, zoning, engineering, or environmental advice.*

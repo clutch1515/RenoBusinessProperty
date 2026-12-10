@@ -1,6 +1,6 @@
 ---
 title: "Preparing for a Commercial Property Value Review"
-seoTitle: "Commercial Property Value Review Prep | Reno Business Property"
+seoTitle: "Commercial Property Value Review Prep"
 description: "What Reno and Sparks commercial property owners should gather before a value review: rent roll, leases, operating statements, condition, and evidence."
 summary: "The documents and property information that help produce a more useful commercial property value review."
 date: "2026-10-11"

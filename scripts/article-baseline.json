@@ -2,71 +2,21 @@
   "note": "Issues that already existed in published articles on the date below. check-articles.mjs skips these so old articles never block a deploy. Do not add new articles here: fix them instead.",
   "created": "2026-12-10",
   "known": {
-    "commercial-real-estate-letter-of-intent-explained.md": [
-      "seo-title:length",
-      "seo-title:suffix"
-    ],
     "commercial-tenant-renewal-questions-property-owners.md": [
-      "seo-title:length",
-      "seo-title:suffix",
       "stock-phrase:work through"
     ],
-    "compare-commercial-spaces-beyond-asking-rent.md": [
-      "seo-title:length",
-      "seo-title:suffix"
-    ],
     "exit-cap-rates-commercial-property-value-reno.mdx": [
-      "banned-phrase:plain-english",
-      "seo-title:suffix"
+      "banned-phrase:plain-english"
     ],
     "kiley-ranch-sparks-retail-healthcare-property-owners.md": [
       "banned-word:landscape",
-      "disclaimer:missing",
-      "related:missing",
       "stock-phrase:talk through"
     ],
-    "lease-vs-buy-commercial-space-owner-users.md": [
-      "banned-phrase:description:plain-english",
-      "seo-title:suffix"
-    ],
-    "prepare-commercial-property-value-review.md": [
-      "seo-title:length",
-      "seo-title:suffix"
-    ],
-    "prepare-vacant-commercial-space-to-lease.md": [
-      "seo-title:length",
-      "seo-title:suffix"
-    ],
     "retail-site-selection-checklist-reno-sparks.md": [
-      "seo-title:length",
-      "seo-title:suffix",
       "stock-phrase:work through"
     ],
-    "sell-or-hold-commercial-property.md": [
-      "seo-title:suffix"
-    ],
-    "september-2026-retail-sales-reno-property-owners.md": [
-      "disclaimer:missing",
-      "related:missing"
-    ],
-    "verify-business-use-zoning-reno.md": [
-      "seo-title:length",
-      "seo-title:suffix"
-    ],
-    "warehouse-flex-space-requirements-checklist.md": [
-      "seo-title:suffix"
-    ],
-    "what-does-nnn-mean-commercial-lease.md": [
-      "banned-phrase:description:plain english",
-      "seo-title:length",
-      "seo-title:suffix"
-    ],
     "what-is-a-cap-rate-commercial-real-estate.mdx": [
-      "banned-phrase:description:plain english",
-      "banned-phrase:seoTitle:plain-english",
-      "banned-phrase:title:plain-english",
-      "seo-title:length",
-      "seo-title:suffix"
+      "banned-phrase:title:plain-english"
     ]
   }
 }

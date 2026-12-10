@@ -1,6 +1,6 @@
 ---
 title: "How to Compare Commercial Spaces Beyond the Asking Rent"
-seoTitle: "How to Compare Commercial Lease Costs | Reno Business Property"
+seoTitle: "How to Compare Commercial Lease Costs"
 description: "Learn how to compare total occupancy cost, improvements, concessions, and operational fit when evaluating commercial space in Reno and Northern Nevada."
 summary: "How to compare the real monthly and operating cost of two commercial spaces, not just the asking rent."
 date: "2026-10-11"

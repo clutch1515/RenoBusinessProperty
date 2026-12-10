@@ -1,6 +1,6 @@
 ---
 title: "Sell or Hold? How to Compare the Options for a Commercial Property"
-seoTitle: "Sell or Hold Commercial Property? | Reno Business Property"
+seoTitle: "Sell or Hold Commercial Property?"
 description: "How Reno and Sparks commercial property owners can compare selling now with holding for income, using the same time frame and realistic assumptions."
 summary: "A framework for commercial property owners deciding whether to sell now or keep holding for income."
 date: "2026-10-12"

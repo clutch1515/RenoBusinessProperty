@@ -1,6 +1,6 @@
 ---
 title: "Retail Site Selection Checklist for Reno and Sparks"
-seoTitle: "Retail Site Checklist for Reno & Sparks | Reno Business Property"
+seoTitle: "Retail Site Checklist for Reno & Sparks"
 description: "A practical checklist for choosing a retail or storefront location in Reno and Sparks: access, visibility, parking, co-tenancy, use, and occupancy cost."
 summary: "A practical checklist for evaluating storefront and retail locations in Reno and Sparks."
 date: "2026-10-11"
