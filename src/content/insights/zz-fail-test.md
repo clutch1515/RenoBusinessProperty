@@ -1,7 +1,8 @@
 ---
 title: "Fail test"
-description: "x"
+description: "A valid-length description."
+summary: "x"
 date: 2026-12-10
-topics: [nope]
+topics: [ownership]
 ---
-Bad—article.
+Astro accepts this file, but the em dash—and the missing disclaimer—should stop the build.
