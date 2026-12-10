@@ -20,6 +20,7 @@ const insights = defineCollection({
       .default([]),
     image: z.string().optional(),
     imageAlt: z.string().optional(),
+    imageCaption: z.string().optional(), // shown under the featured image
     draft: z.boolean().default(false),
   }),
 });

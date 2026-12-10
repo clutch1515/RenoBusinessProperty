@@ -18,10 +18,11 @@ const asset = (name: string) => path.join(root, 'src/assets/images', name);
 const badge = (async () => (await fs.readFile(path.join(root, 'src/assets/brand/badge-g-white.svg'))).toString('base64'))();
 
 export const getStaticPaths = (async () => {
-  const list: { slug: string; title: string; kicker: string; image?: string }[] = [];
+  const list: { slug: string; title: string; kicker: string; image?: string; full?: boolean }[] = [];
   for (const [path, p] of Object.entries(pages)) list.push({ slug: ogSlug(path), title: p.card, kicker: 'Reno Business Property', image: p.image });
   for (const s of submarkets) list.push({ slug: `submarkets/${s.slug}`, title: s.cardTitle, kicker: 'Reno–Sparks submarkets', image: undefined });
-  for (const a of await allArticles()) list.push({ slug: `insights/${a.id}`, title: a.data.title, kicker: 'Market insights', image: undefined });
+  // An article with its own featured artwork shares that artwork, cropped to 1200x630.
+  for (const a of await allArticles()) list.push({ slug: `insights/${a.id}`, title: a.data.title, kicker: 'Market insights', image: a.data.image, full: !!a.data.image });
   return list.map((p) => ({ params: { slug: p.slug }, props: p }));
 }) satisfies GetStaticPaths;
 
@@ -30,7 +31,11 @@ const h = (type: string, style: Record<string, unknown>, ...children: (Node | st
   ({ type, props: { style, children: children.length === 1 ? children[0] : children } });
 
 export const GET: APIRoute = async ({ props }) => {
-  const { title, kicker, image } = props as { title: string; kicker: string; image?: string };
+  const { title, kicker, image, full } = props as { title: string; kicker: string; image?: string; full?: boolean };
+  if (full && image) {
+    const art = await sharp(await fs.readFile(asset(image))).resize(1200, 630, { fit: 'cover', position: 'centre' }).png({ compressionLevel: 9 }).toBuffer();
+    return new Response(new Uint8Array(art), { headers: { 'Content-Type': 'image/png' } });
+  }
   const [f400, f700, f800] = await Promise.all([font(400), font(700), font(800)]);
   const logo = (await sharp(await fs.readFile(asset('dcg-logo-white.png'))).resize({ height: 120 }).png().toBuffer()).toString('base64');
   const photo = image

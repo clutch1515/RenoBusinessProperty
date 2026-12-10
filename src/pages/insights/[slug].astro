@@ -2,6 +2,7 @@
 import { render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import CtaBand from '../../components/CtaBand.astro';
+import Img from '../../components/Img.astro';
 import { allArticles, type Article } from '../../lib/articles';
 import { readingMinutes } from '../../lib/reading';
 import { topics, site } from '../../data/site';
@@ -71,6 +72,13 @@ const url = new URL(`/insights/${entry.id}/`, site.url).href;
       </p>
     </header>
 
+    {d.image && (
+      <figure class="feature">
+        <Img name={d.image} alt={d.imageAlt ?? ''} eager class="feature-img" sizes="(min-width: 75rem) 1100px, calc(100vw - 2.5rem)" />
+        {d.imageCaption && <figcaption>{d.imageCaption}</figcaption>}
+      </figure>
+    )}
+
     <div class="body">
       <div class="prose-col">
         <div class="prose">
@@ -114,6 +122,9 @@ const url = new URL(`/insights/${entry.id}/`, site.url).href;
   .head { max-width: 48rem; margin-bottom: 2.5rem; padding-bottom: 2rem; border-bottom: 2px solid var(--color-text); }
   .head h1 { font-size: clamp(2rem, 4.4vw, var(--t-2xl)); }
   .crumbs { margin-bottom: 1rem; }
+  .feature { margin: 0 0 2.5rem; max-width: 1100px; }
+  .feature :global(.feature-img), .feature :global(.feature-img img) { display: block; width: 100%; height: auto; border-radius: var(--radius); }
+  .feature figcaption { margin-top: 0.5rem; font-family: var(--sans); font-size: 0.8rem; color: var(--color-muted); }
   .byline { margin: 1rem 0 0; }
   .body { display: grid; grid-template-columns: minmax(0, var(--measure)) minmax(0, 17rem); gap: clamp(2rem, 6vw, 5rem); align-items: start; }
   .related { margin-top: 2.5rem; padding-top: 1.25rem; border-top: 1px solid var(--color-rule); font-family: var(--sans); }
